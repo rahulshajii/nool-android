@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nool</string>
+    <string name="app_tagline">Every stitch, beautifully organised.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_more">More</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Welcome to Nool</string>
+    <string name="onboarding_welcome_subtitle">Your personal stitching notebook — private cloud sync with offline support.</string>
+    <string name="onboarding_choose_language">Choose your language</string>
+    <string name="onboarding_lang_malayalam">മലയാളം (Malayalam)</string>
+    <string name="onboarding_lang_english">English</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_skip">Skip for now</string>
+    <string name="onboarding_setup_title">Set up your stitching corner</string>
+    <string name="onboarding_setup_subtitle">Optional details — you can change these anytime in Settings.</string>
+    <string name="onboarding_tailor_name_label">Tailor or shop name</string>
+    <string name="onboarding_tailor_name_hint">e.g. Amma\'s Stitching</string>
+    <string name="onboarding_working_days_label">Working days</string>
+    <string name="onboarding_currency_note">Default currency: Indian Rupee (₹ INR)</string>
+    <string name="onboarding_finish">Start using Nool</string>
+
+    <!-- Common Actions -->
+    <string name="action_new_order">New Order</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Remove</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_search">Search</string>
+    <string name="action_add">Add</string>
+    <string name="action_share">Share</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_call">Call</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_view_all">View all</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep editing</string>
+    <string name="unsaved_changes_title">Discard unsaved changes?</string>
+    <string name="unsaved_changes_message">Your edits have not been saved yet. Do you want to leave anyway?</string>
+
+    <!-- Home Dashboard -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="dashboard_active_orders">Active orders</string>
+    <string name="dashboard_due_today">Items due today</string>
+    <string name="dashboard_ready_items">Ready for pickup</string>
+    <string name="dashboard_outstanding">Balance due</string>
+    <string name="dashboard_quick_actions">Quick actions</string>
+    <string name="dashboard_action_measurements">Measurements</string>
+    <string name="dashboard_action_voice">Voice order</string>
+    <string name="dashboard_action_speak_summary">Listen summary</string>
+    <string name="dashboard_daily_summary">Today: %1$d due, %2$d overdue, %3$d ready</string>
+    <string name="dashboard_overdue_section">Overdue work</string>
+    <string name="dashboard_today_section">Due today</string>
+    <string name="dashboard_recent_orders">Recent orders</string>
+    <string name="dashboard_empty_title">Your stitching book is ready</string>
+    <string name="dashboard_empty_subtitle">Tap New Order below to add your first customer and garment.</string>
+    <string name="dashboard_no_due_today">No deliveries scheduled for today.</string>
+
+    <!-- Customers & Wearers -->
+    <string name="customers_title">Customers</string>
+    <string name="customers_search_hint">Search name, phone, wearer, or order #</string>
+    <string name="customers_add_new">Add Customer</string>
+    <string name="customers_show_archived">Show archived</string>
+    <string name="customers_empty_title">No customers yet</string>
+    <string name="customers_empty_subtitle">Add your first customer to keep their measurements and orders organised.</string>
+    <string name="customer_name_label">Customer name *</string>
+    <string name="customer_phone_label">Phone number (optional)</string>
+    <string name="customer_phone_hint">e.g. 98470 12345 or +91…</string>
+    <string name="customer_address_label">House name / Address (optional)</string>
+    <string name="customer_notes_label">Notes (optional)</string>
+    <string name="customer_duplicate_warning_title">Similar customer found</string>
+    <string name="customer_duplicate_warning_body">A customer with a matching name or phone already exists: %1$s. Save as a new customer anyway?</string>
+    <string name="customer_detail_tab_overview">Contact</string>
+    <string name="customer_detail_tab_measurements">Measurements</string>
+    <string name="customer_detail_tab_orders">Orders</string>
+    <string name="customer_detail_tab_payments">Payments</string>
+    <string name="customer_outstanding_label">Outstanding balance</string>
+    <string name="customer_wearers_title">Family members / Wearers</string>
+    <string name="customer_add_wearer">Add family member</string>
+    <string name="wearer_self_default">Self</string>
+    <string name="wearer_name_label">Wearer name *</string>
+    <string name="wearer_relationship_label">Relationship (e.g. Daughter, Son, Mother)</string>
+    <string name="wearer_notes_label">Notes (optional)</string>
+    <string name="customer_archive_confirm_title">Archive customer?</string>
+    <string name="customer_archive_confirm_body">Past orders, measurements, and payment records will stay safe.</string>
+    <string name="customer_archived_badge">Archived</string>
+    <string name="error_name_required">Please enter a name.</string>
+
+    <!-- Measurements -->
+    <string name="measurements_title">Measurement Book</string>
+    <string name="measurements_add_new">New Measurement</string>
+    <string name="measurements_revise">Revise (New Version)</string>
+    <string name="measurements_version_label">Version %1$d</string>
+    <string name="measurements_measured_on">Measured %1$s</string>
+    <string name="measurements_unit_inches">Inches (in)</string>
+    <string name="measurements_unit_cm">Centimeters (cm)</string>
+    <string name="measurements_old_warning">These measurements are over %1$d days old. Confirm before reusing.</string>
+    <string name="measurements_compare">Compare versions</string>
+    <string name="measurements_history">Revision history</string>
+    <string name="measurements_notes_label">Fit notes (optional)</string>
+    <string name="measurements_empty">No saved measurements for this wearer yet.</string>
+    <string name="measurements_partial_badge">Partial measurements</string>
+    <string name="measurements_unusual_warning">Value looks unusual — please double-check.</string>
+    <string name="measurements_negative_error">Measurement must be a positive number.</string>
+    <string name="measurements_snapshot_notice">Saved order snapshot (unchanged by newer edits)</string>
+    <string name="templates_title">Garment &amp; Measurement Templates</string>
+    <string name="templates_add_garment">Add garment type</string>
+    <string name="templates_add_field">Add measurement field</string>
+    <string name="templates_default_rate">Default rate (₹)</string>
+    <string name="templates_est_minutes">Est. stitching time (mins)</string>
+    <string name="templates_field_name_en">Field name (English)</string>
+    <string name="templates_field_name_ml">Field name (Malayalam)</string>
+
+    <!-- Orders -->
+    <string name="orders_title">Orders</string>
+    <string name="orders_search_hint">Search order #, customer, or garment</string>
+    <string name="orders_filter_all">All</string>
+    <string name="orders_filter_pending">Pending</string>
+    <string name="orders_filter_in_progress">In Progress</string>
+    <string name="orders_filter_ready">Ready</string>
+    <string name="orders_filter_delivered">Delivered</string>
+    <string name="orders_filter_overdue">Overdue</string>
+    <string name="orders_filter_cancelled">Cancelled</string>
+    <string name="orders_sort_due_date">Sort: Due date</string>
+    <string name="orders_sort_newest">Sort: Newest</string>
+    <string name="orders_empty_title">No matching orders</string>
+    <string name="orders_empty_subtitle">Tap New Order to record stitching work.</string>
+
+    <!-- New Order Flow -->
+    <string name="new_order_title">New Order</string>
+    <string name="new_order_step_customer">1. Customer</string>
+    <string name="new_order_step_items">2. Garments &amp; Measurements</string>
+    <string name="new_order_step_payment">3. Review &amp; Advance</string>
+    <string name="new_order_select_customer">Select customer</string>
+    <string name="new_order_create_inline">Create new customer</string>
+    <string name="new_order_add_item">Add another garment</string>
+    <string name="new_order_wearer_label">Wearer</string>
+    <string name="new_order_garment_label">Garment type</string>
+    <string name="new_order_quantity_label">Quantity</string>
+    <string name="new_order_unit_rate_label">Rate per piece (₹)</string>
+    <string name="new_order_extras_label">Extras / Lining (₹)</string>
+    <string name="new_order_discount_label">Discount (₹)</string>
+    <string name="new_order_due_date_label">Delivery date</string>
+    <string name="new_order_trial_date_label">Trial date (optional)</string>
+    <string name="new_order_instructions_label">Stitching instructions / neck style</string>
+    <string name="new_order_measurement_reuse">Reuse saved measurement</string>
+    <string name="new_order_measurement_record">Record new measurement</string>
+    <string name="new_order_measurement_skip">Measure later (partial)</string>
+    <string name="new_order_advance_label">Advance received (₹, optional)</string>
+    <string name="new_order_payment_method">Payment method</string>
+    <string name="new_order_notes_label">Order notes (optional)</string>
+    <string name="new_order_save_confirm">Confirm &amp; Save Order</string>
+    <string name="new_order_save_draft">Save as Draft</string>
+    <string name="new_order_created_title">Order saved!</string>
+    <string name="new_order_cloth_tag_hint">Write this code on the cloth bundle tag:</string>
+    <string name="new_order_workload_warning">Busy schedule: %1$d hrs booked before %2$s (capacity %3$d hrs). Suggested date: %4$s. You can still keep your chosen date.</string>
+    <string name="new_order_error_no_customer">Please select or create a customer.</string>
+    <string name="new_order_error_no_items">Please add at least one garment.</string>
+    <string name="new_order_error_invalid_qty">Quantity must be at least 1.</string>
+
+    <!-- Statuses -->
+    <string name="status_received">Received</string>
+    <string name="status_cutting">Cutting</string>
+    <string name="status_stitching">Stitching</string>
+    <string name="status_trial">Trial / Alteration</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_delivered">Delivered</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_draft">Draft</string>
+    <string name="status_partially_delivered">Partially Delivered</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_overdue">Overdue</string>
+
+    <!-- Payment Statuses & Methods -->
+    <string name="payment_unpaid">Unpaid</string>
+    <string name="payment_partially_paid">Partially Paid</string>
+    <string name="payment_paid">Paid</string>
+    <string name="payment_refund_due">Refund Due</string>
+    <string name="payment_method_cash">Cash</string>
+    <string name="payment_method_upi">UPI</string>
+    <string name="payment_method_bank">Bank</string>
+    <string name="payment_method_other">Other</string>
+    <string name="payment_type_receipt">Payment</string>
+    <string name="payment_type_refund">Refund</string>
+    <string name="payment_type_reversal">Reversal</string>
+
+    <!-- Order Detail -->
+    <string name="order_detail_title">Order Details</string>
+    <string name="order_detail_received_on">Received %1$s</string>
+    <string name="order_detail_next_stage">Move to %1$s</string>
+    <string name="order_detail_change_status">Change status</string>
+    <string name="order_detail_record_payment">Record Payment</string>
+    <string name="order_detail_record_refund">Record Refund</string>
+    <string name="order_detail_share_customer">Message Customer</string>
+    <string name="order_detail_share_tag">Share Cloth Tag</string>
+    <string name="order_detail_total">Total charge</string>
+    <string name="order_detail_net_paid">Net received</string>
+    <string name="order_detail_balance">Balance due</string>
+    <string name="order_detail_refund_due">Amount to return</string>
+    <string name="order_detail_photos">Cloth &amp; Design Photos</string>
+    <string name="order_detail_add_photo_gallery">Choose from Photos</string>
+    <string name="order_detail_add_photo_camera">Take Photo</string>
+    <string name="order_detail_status_history">Status history</string>
+    <string name="order_detail_log_work">Log work time</string>
+    <string name="order_detail_cancel_item">Cancel garment</string>
+    <string name="order_detail_cancel_settlement_label">Agreed charge for cancelled item (₹)</string>
+    <string name="order_detail_cancel_reason_label">Reason for cancellation</string>
+    <string name="order_detail_confirm_draft">Confirm Draft Order</string>
+
+    <!-- Photos -->
+    <string name="photo_type_cloth">Cloth</string>
+    <string name="photo_type_reference">Design reference</string>
+    <string name="photo_type_completed">Completed garment</string>
+    <string name="photo_caption_label">Caption (optional)</string>
+    <string name="photo_missing_file">Photo file not found on device.</string>
+    <string name="photo_remove_confirm">Remove this photo from the order?</string>
+    <string name="photo_camera_unavailable">Camera is not available on this device. You can pick from Photos instead.</string>
+    <string name="photo_camera_denied">Camera permission was denied. You can still attach images using Choose from Photos.</string>
+
+    <!-- Payments & Expenses -->
+    <string name="payments_title">Payments Ledger</string>
+    <string name="payment_amount_label">Amount (₹)</string>
+    <string name="payment_notes_label">Note (optional)</string>
+    <string name="payment_error_invalid_amount">Enter an amount greater than zero.</string>
+    <string name="payment_error_refund_exceeds">Refund cannot exceed net received amount (%1$s).</string>
+    <string name="payment_overpayment_title">Amount exceeds balance</string>
+    <string name="payment_overpayment_body">This payment exceeds the remaining balance (%1$s) and will create a refund due. Continue?</string>
+    <string name="payment_reverse_confirm">Record a reversal entry for this payment? The original transaction stays in history.</string>
+    <string name="expenses_title">Expenses</string>
+    <string name="expenses_add_new">Add Expense</string>
+    <string name="expenses_empty">No expenses recorded yet.</string>
+    <string name="expense_category_thread">Thread</string>
+    <string name="expense_category_needles">Needles</string>
+    <string name="expense_category_electricity">Electricity</string>
+    <string name="expense_category_maintenance">Machine maintenance</string>
+    <string name="expense_category_materials">Lining / Materials</string>
+    <string name="expense_category_other">Other</string>
+
+    <!-- Calendar & Reminders -->
+    <string name="calendar_title">Delivery Calendar</string>
+    <string name="calendar_view_month">Month</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_no_items_date">No deliveries or trials on this date.</string>
+    <string name="calendar_trial_badge">Trial</string>
+    <string name="calendar_delivery_badge">Delivery</string>
+    <string name="reminder_channel_name">Delivery Reminders</string>
+    <string name="reminder_channel_desc">Local reminders for upcoming garment deliveries</string>
+    <string name="reminder_day_before_title">Delivery tomorrow: %1$s</string>
+    <string name="reminder_due_day_title">Delivery today: %1$s</string>
+    <string name="reminder_notification_body">%1$s (%2$d) for %3$s — Order %4$s</string>
+    <string name="reminder_permission_denied">Notifications are turned off. Overdue and today\'s orders remain visible inside Nool.</string>
+
+    <!-- WhatsApp & Message Sharing -->
+    <string name="share_dialog_title">Send Message to Customer</string>
+    <string name="share_template_received">Order received</string>
+    <string name="share_template_ready">Ready for pickup</string>
+    <string name="share_template_date_change">Delivery update</string>
+    <string name="share_template_payment">Payment reminder</string>
+    <string name="share_preview_label">Edit message before sending</string>
+    <string name="share_privacy_note">Private body measurements are never included automatically.</string>
+    <string name="share_open_whatsapp">Open WhatsApp</string>
+    <string name="share_other_apps">Share via other app</string>
+    <string name="share_copied">Message copied</string>
+    <string name="share_whatsapp_missing">WhatsApp is not installed. Use Share or Copy instead.</string>
+    <string name="msg_template_received">Hello %1$s, your order %2$s (%3$s) has been received. Expected delivery: %4$s. Total: %5$s, Balance: %6$s. Thank you!</string>
+    <string name="msg_template_ready">Hello %1$s, your %2$s is ready for collection. Remaining amount: %3$s. Thank you!</string>
+    <string name="msg_template_ready_paid">Hello %1$s, your %2$s is ready for collection. Please drop by at your convenience. Thank you!</string>
+    <string name="msg_template_date_change">Hello %1$s, your order %2$s (%3$s) delivery date has been updated to %4$s. Thank you for your patience!</string>
+    <string name="msg_template_payment">Hello %1$s, a gentle reminder that %2$s is pending for your order %3$s (%4$s). Thank you!</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Income &amp; Reports</string>
+    <string name="reports_range_today">Today</string>
+    <string name="reports_range_week">This Week</string>
+    <string name="reports_range_month">This Month</string>
+    <string name="reports_range_custom">Custom</string>
+    <string name="reports_cash_received">Cash received (net)</string>
+    <string name="reports_expenses">Expenses</string>
+    <string name="reports_cash_surplus">Cash surplus (Receipts − Expenses)</string>
+    <string name="reports_order_value">New order value</string>
+    <string name="reports_outstanding_now">Outstanding balance (as of today)</string>
+    <string name="reports_garment_breakdown">Garment summary</string>
+    <string name="reports_export_csv">Export CSV</string>
+    <string name="reports_export_success">CSV report saved successfully.</string>
+    <string name="reports_export_failed">Could not save CSV report.</string>
+    <string name="reports_empty">No payments or expenses recorded in this period.</string>
+
+    <!-- Settings & Backup -->
+    <string name="more_title">More</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_units">Default measurement unit</string>
+    <string name="settings_reminders">Delivery reminders</string>
+    <string name="settings_reminders_enabled">Enable local reminders</string>
+    <string name="settings_reminder_day_before">Remind 1 day before (hour)</string>
+    <string name="settings_reminder_due_day">Remind on due day (hour)</string>
+    <string name="settings_workload">Daily working capacity</string>
+    <string name="settings_daily_minutes">Daily stitching time (mins)</string>
+    <string name="settings_old_measurement_days">Warn if measurements older than (days)</string>
+    <string name="settings_app_lock">App lock (Device PIN / Biometric)</string>
+    <string name="settings_app_lock_subtitle">Require phone unlock when opening Nool</string>
+    <string name="settings_app_lock_unavailable">Set up a screen lock in Android Settings first.</string>
+    <string name="app_lock_screen_title">Nool is locked</string>
+    <string name="app_lock_unlock_button">Unlock Nool</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_title">Sync &amp; Backup</string>
+    <string name="backup_privacy_notice">Synced customers, measurements, orders, payments, and expenses can be restored on a new phone with your same Google account. Unsynced offline edits and device-only photos are NOT in the cloud until backed up.</string>
+    <string name="backup_password_label">Backup password (recommended for AES-256 encryption)</string>
+    <string name="backup_create_encrypted">Create Encrypted Backup</string>
+    <string name="backup_create_unencrypted">Create Unencrypted Backup</string>
+    <string name="backup_unencrypted_warning_title">Unencrypted backup warning</string>
+    <string name="backup_unencrypted_warning_body">Without a password, anyone who accesses this file can read customer phone numbers, measurements, and photos. Continue anyway?</string>
+    <string name="backup_restore_button">Import from Backup File</string>
+    <string name="backup_restore_password_prompt">Enter backup password to unlock this archive</string>
+    <string name="backup_restore_summary_title">Confirm Cloud Import</string>
+    <string name="backup_restore_summary_body">This backup contains %1$d customers, %2$d orders, %3$d payments, %4$d expenses, and %5$d photos.\n\nOnly missing records will be safely added to your signed-in Nool cloud account. Existing cloud records will NOT be overwritten or deleted.</string>
+    <string name="backup_success">Backup saved successfully.</string>
+    <string name="backup_restore_success">Backup imported into your cloud account and reminders rebuilt.</string>
+    <string name="backup_error_corrupt">Backup file is invalid, corrupted, or uses an unsupported format. Existing data was not changed.</string>
+    <string name="backup_error_wrong_password">Wrong password or damaged encrypted archive.</string>
+
+    <!-- Voice & Audio (Milestone D) -->
+    <string name="voice_title">Malayalam Voice Order</string>
+    <string name="voice_hint">Speak naturally, e.g. \"Anitha\'s 3 blouses, 450 rupees each, deliver Friday, 500 advance\"</string>
+    <string name="voice_privacy_note">Speech recognition uses your phone\'s speech service, which may use internet depending on your device settings. Manual entry always works offline.</string>
+    <string name="voice_tap_to_speak">Tap to speak</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_unavailable">Speech recognition is not available on this device. Please use manual order entry.</string>
+    <string name="voice_mic_denied">Microphone permission denied. You can still type or create orders manually.</string>
+    <string name="voice_apply_draft">Review &amp; Open in New Order</string>
+    <string name="tts_summary_malayalam">ഇന്ന് %1$d ഡ്രസ്സ് കൊടുക്കാനുണ്ട്. %2$d എണ്ണം വൈകിയിരിക്കുന്നു. %3$d എണ്ണം തയ്യാറാണ്.</string>
+    <string name="tts_summary_english">You have %1$d items due today, %2$d overdue, and %3$d ready for pickup.</string>
+    <string name="tts_unavailable">Malayalam voice playback is not installed on this phone. Showing text summary instead.</string>
+
+    <!-- Help & About -->
+    <string name="help_title">Help &amp; Privacy</string>
+    <string name="help_offline_heading">Private Cloud Sync &amp; Offline Support</string>
+    <string name="help_offline_body">Nool stores your customer book, measurements, orders, and accounts privately under your Google account in Cloud Firestore. Previously synced records remain available offline, and supported edits sync automatically once back online. Design photos stay privately on this phone unless cloud storage is enabled.</string>
+    <string name="help_backup_heading">Protect &amp; recover your notebook</string>
+    <string name="help_backup_body">Sign in with the same Google account on a new phone to restore synced records. Signing out never deletes cloud data. Create an encrypted backup regularly from More → Sync &amp; Backup to keep an independent copy including device-only photos.</string>
+    <string name="help_cloth_tag_heading">Cloth bundle tags</string>
+    <string name="help_cloth_tag_body">Every order gets a short unique code like NOOL-2026-A1B2C3. Write it on a paper slip pinned to the cloth bundle to find orders instantly.</string>
+
+    <!-- Firebase Authentication & Cloud Sync -->
+    <string name="auth_title">Sign in to protect your notebook</string>
+    <string name="auth_subtitle">Use your Google account once so your stitching records stay private and recoverable on another phone. First sign-in needs internet; after sync, your records work offline.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_offline_banner">Internet is required for your first sign-in and cloud recovery. Connect to Wi-Fi or mobile data and try again.</string>
+    <string name="auth_privacy_bullets">• Only your Google account can read or edit your tailoring records.\n• Signing out never deletes your cloud data.\n• Cloth and design photos stay privately on this device (cloud photo storage is off).</string>
+    <string name="auth_account_section">Signed-in Account</string>
+    <string name="auth_sign_out">Sign out</string>
+    <string name="auth_sign_out_title">Sign out of Nool?</string>
+    <string name="auth_sign_out_body">Your synced records remain safely in your Google cloud account and will not be deleted.</string>
+    <string name="auth_sign_out_unsynced_warning">You have changes saved only on this phone that have not finished syncing to the cloud yet. Connect to the internet first so they are not left unsynced, or confirm to sign out anyway.</string>
+    <string name="auth_sign_out_anyway">Sign out anyway</string>
+    <string name="sync_status_synced">Synced</string>
+    <string name="sync_status_pending">Saved on this device – waiting to sync</string>
+    <string name="sync_status_offline">Offline</string>
+    <string name="sync_status_error">Sync failed – action required</string>
+    <string name="sync_last_confirmed">Last confirmed sync: %1$s</string>
+    <string name="sync_never">Not confirmed yet</string>
+    <string name="sync_refresh_now">Refresh sync</string>
+    <string name="sync_local_photos_label">Device-only photos: %1$d (Cloud photo storage is off)</string>
+    <string name="photo_device_only_badge">On this phone only</string>
+    <string name="sync_offline_search_note">Offline mode: showing cached records on this phone.</string>
+    <string name="payment_online_required">Refunds and payment reversals require an internet connection to verify the current balance. Connect to the internet and try again.</string>
+    <string name="migration_title">Transfer previous on-device records to cloud</string>
+    <string name="migration_body">Found %1$d customers and %2$d orders stored locally from an earlier version of Nool. Copy them safely into your signed-in cloud account? Your local copy will remain untouched.</string>
+    <string name="migration_button">Copy local records to cloud</string>
+    <string name="migration_success">Copied %1$d records to your cloud account.</string>
+    <string name="migration_failed">Could not finish copying local records. Please check your internet connection and retry.</string>
+    <string name="import_progress_label">Imported %1$d of %2$d records…</string>
+    <string name="import_online_required">Importing a backup into your cloud account requires an internet connection.</string>
+    <string name="backup_export_scope_server">Export scope: Server-confirmed cloud snapshot</string>
+    <string name="backup_export_scope_cache">Export scope: Local cached snapshot (some edits may be pending sync)</string>
+    <string name="sync_error_quota">Cloud database daily limit reached. Quota resets tomorrow; existing cached data stays readable.</string>
+    <string name="sync_error_permission">Permission denied. Please verify you are signed in with your account.</string>
+    <string name="sync_error_conflict">This record was updated elsewhere. Please refresh and try again.</string>
+</resources>

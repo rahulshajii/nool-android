@@ -1,0 +1,396 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Tailor business owner profile rooted at users/{uid}.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer", "description": "Schema version (1)" },
+        "displayName": { "type": "string", "description": "Display name from Google account or tailor" },
+        "email": { "type": "string", "description": "Optional owner email address" },
+        "businessName": { "type": "string", "description": "Optional tailor or shop display name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Synced business preferences for the owner at users/{uid}/settings/business.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "language": { "type": "string", "enum": ["ml", "en"] },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "defaultUnit": { "type": "string", "enum": ["IN", "CM"] },
+        "timezone": { "type": "string" },
+        "tailorName": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "workingDaysCsv": { "type": "string" },
+        "dailyCapacityMinutes": { "type": "integer" },
+        "remindersEnabled": { "type": "boolean" },
+        "reminderDayBeforeHour": { "type": "integer" },
+        "reminderDueDayHour": { "type": "integer" },
+        "oldMeasurementWarningDays": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "schemaVersion",
+        "language",
+        "currency",
+        "defaultUnit",
+        "timezone",
+        "workingDaysCsv",
+        "dailyCapacityMinutes",
+        "remindersEnabled",
+        "reminderDayBeforeHour",
+        "reminderDueDayHour",
+        "oldMeasurementWarningDays",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Tailoring customer contact record. Soft-archived only; hard deletes denied.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "name": { "type": "string" },
+        "searchName": { "type": "string" },
+        "phone": { "type": "string" },
+        "normalizedPhone": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "archivedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "name", "searchName", "normalizedPhone", "createdAt", "updatedAt"]
+    },
+    "Wearer": {
+      "title": "Wearer",
+      "description": "Family member or self wearer belonging to a customer.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "customerId": { "type": "string" },
+        "name": { "type": "string" },
+        "relationship": { "type": "string" },
+        "notes": { "type": "string" },
+        "selfWearer": { "type": "boolean" },
+        "archivedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "customerId", "name", "relationship", "selfWearer", "createdAt", "updatedAt"]
+    },
+    "GarmentType": {
+      "title": "GarmentType",
+      "description": "Configurable garment type with default rate in integer paise and estimated duration in minutes.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "code": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameMl": { "type": "string" },
+        "defaultRatePaise": { "type": "integer" },
+        "estimatedMinutes": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "systemType": { "type": "boolean" },
+        "archivedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "code", "nameEn", "nameMl", "defaultRatePaise", "estimatedMinutes", "sortOrder", "systemType", "createdAt", "updatedAt"]
+    },
+    "MeasurementTemplate": {
+      "title": "MeasurementTemplate",
+      "description": "Editable garment-specific measurement template with bounded list of fields.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "garmentTypeId": { "type": "string" },
+        "version": { "type": "integer" },
+        "fields": { "type": "array", "description": "Bounded list (<=40) of field maps with fieldId, labelEn, labelMl, unitKind, sortOrder, active" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "garmentTypeId", "version", "fields", "createdAt", "updatedAt"]
+    },
+    "MeasurementSet": {
+      "title": "MeasurementSet",
+      "description": "Immutable versioned measurement revision linked via previousVersionId.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "wearerId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "garmentTypeId": { "type": "string" },
+        "templateVersion": { "type": "integer" },
+        "revisionNumber": { "type": "integer" },
+        "previousVersionId": { "type": "string" },
+        "measuredDate": { "type": "string", "description": "ISO YYYY-MM-DD date" },
+        "measuredAtMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "values": { "type": "array", "description": "Bounded list (<=40) of fieldId, labelSnapshotEn, labelSnapshotMl, valueMicrometers, originalUnit" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "wearerId", "customerId", "garmentTypeId", "templateVersion", "revisionNumber", "measuredDate", "measuredAtMillis", "values", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Tailoring order header referencing a customer.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "receivedDate": { "type": "string", "description": "ISO YYYY-MM-DD" },
+        "draft": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "archivedAt": { "type": "string", "format": "date-time" },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "orderNumber", "customerId", "receivedDate", "draft", "version", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Individual garment line item with independent status, due date, pricing in integer paise, and immutable measurement snapshot reference.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "orderId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "wearerId": { "type": "string" },
+        "garmentTypeId": { "type": "string" },
+        "garmentLabelSnapshot": { "type": "string" },
+        "measurementSetId": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitRatePaise": { "type": "integer" },
+        "extrasPaise": { "type": "integer" },
+        "discountPaise": { "type": "integer" },
+        "dueDate": { "type": "string", "description": "ISO YYYY-MM-DD" },
+        "trialDate": { "type": "string", "description": "Optional ISO YYYY-MM-DD" },
+        "status": { "type": "string", "enum": ["RECEIVED", "CUTTING", "STITCHING", "TRIAL_OR_ALTERATION", "READY", "DELIVERED", "CANCELLED"] },
+        "instructions": { "type": "string" },
+        "cancellationSettlementPaise": { "type": "integer" },
+        "partiallyMeasured": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "schemaVersion",
+        "orderId",
+        "customerId",
+        "wearerId",
+        "garmentTypeId",
+        "garmentLabelSnapshot",
+        "quantity",
+        "unitRatePaise",
+        "extrasPaise",
+        "discountPaise",
+        "dueDate",
+        "status",
+        "partiallyMeasured",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StatusHistoryEvent": {
+      "title": "StatusHistoryEvent",
+      "description": "Append-only audit trail of order item status transitions.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "orderId": { "type": "string" },
+        "orderItemId": { "type": "string" },
+        "previousStatus": { "type": "string", "enum": ["RECEIVED", "CUTTING", "STITCHING", "TRIAL_OR_ALTERATION", "READY", "DELIVERED", "CANCELLED"] },
+        "newStatus": { "type": "string", "enum": ["RECEIVED", "CUTTING", "STITCHING", "TRIAL_OR_ALTERATION", "READY", "DELIVERED", "CANCELLED"] },
+        "changedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "changedAtMillis": { "type": "integer" },
+        "reason": { "type": "string" }
+      },
+      "required": ["schemaVersion", "orderId", "orderItemId", "newStatus", "changedAt", "changedAtMillis"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Append-only immutable payment ledger entry (receipt, refund, or reversal) in integer paise.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "orderId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "amountPaise": { "type": "integer" },
+        "type": { "type": "string", "enum": ["RECEIPT", "REFUND", "REVERSAL"] },
+        "method": { "type": "string", "enum": ["CASH", "UPI", "BANK", "OTHER"] },
+        "paidDate": { "type": "string", "description": "ISO YYYY-MM-DD" },
+        "paidAtMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "reversalOfId": { "type": "string" },
+        "operationId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "orderId", "customerId", "amountPaise", "type", "method", "paidDate", "paidAtMillis", "operationId", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Tailoring business expense entry in integer paise. Soft-archived only.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "category": { "type": "string", "enum": ["THREAD", "NEEDLES", "ELECTRICITY", "MAINTENANCE", "MATERIALS", "OTHER"] },
+        "amountPaise": { "type": "integer" },
+        "expenseDate": { "type": "string", "description": "ISO YYYY-MM-DD" },
+        "notes": { "type": "string" },
+        "archivedAt": { "type": "string", "format": "date-time" },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "category", "amountPaise", "expenseDate", "version", "createdAt", "updatedAt"]
+    },
+    "DesignImage": {
+      "title": "DesignImage",
+      "description": "Synced metadata for cloth/reference/completed garment photos; actual image files remain local-only when Firebase Storage is disabled.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "orderId": { "type": "string" },
+        "orderItemId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["CLOTH", "REFERENCE", "COMPLETED"] },
+        "caption": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "localFileName": { "type": "string" },
+        "contentType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "uploadState": { "type": "string", "enum": ["LOCAL_ONLY", "PENDING_UPLOAD", "UPLOADED", "FAILED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "orderId", "orderItemId", "kind", "contentType", "sizeBytes", "uploadState", "createdAt", "updatedAt"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Synced reminder preference record for an order item (device WorkManager IDs stay local).",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "orderId": { "type": "string" },
+        "orderItemId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["DAY_BEFORE", "DUE_DAY"] },
+        "dueDate": { "type": "string", "description": "ISO YYYY-MM-DD" },
+        "enabled": { "type": "boolean" },
+        "localTime": { "type": "string" },
+        "timezone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "orderId", "orderItemId", "kind", "dueDate", "enabled", "localTime", "timezone", "createdAt", "updatedAt"]
+    },
+    "WorkLog": {
+      "title": "WorkLog",
+      "description": "Append-only stitching duration log used by the rule-based workload estimator.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "orderId": { "type": "string" },
+        "orderItemId": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "loggedDate": { "type": "string", "description": "ISO YYYY-MM-DD" },
+        "loggedAtMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "orderId", "orderItemId", "durationMinutes", "loggedDate", "loggedAtMillis", "createdAt"]
+    },
+    "ImportJob": {
+      "title": "ImportJob",
+      "description": "Audit and resume state for non-destructive backup/Room imports into users/{uid}.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "integer" },
+        "manifestHash": { "type": "string" },
+        "state": { "type": "string", "enum": ["RUNNING", "COMPLETED", "PARTIAL", "FAILED"] },
+        "processedCount": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "errorSummary": { "type": "string" },
+        "startedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["schemaVersion", "manifestHash", "state", "processedCount", "totalCount", "startedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Business owner root profile document."
+    },
+    "/users/{uid}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Owner business preferences (settingId = business)."
+    },
+    "/users/{uid}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Tailor customer directory (soft-archive only)."
+    },
+    "/users/{uid}/wearers/{wearerId}": {
+      "schema": { "$ref": "#/entities/Wearer" },
+      "description": "Wearers linked to customers (soft-archive only)."
+    },
+    "/users/{uid}/garmentTypes/{garmentTypeId}": {
+      "schema": { "$ref": "#/entities/GarmentType" },
+      "description": "Garment types with default rates and estimated minutes."
+    },
+    "/users/{uid}/measurementTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/MeasurementTemplate" },
+      "description": "Editable measurement field templates per garment type."
+    },
+    "/users/{uid}/measurementSets/{measurementSetId}": {
+      "schema": { "$ref": "#/entities/MeasurementSet" },
+      "description": "Immutable versioned measurement revisions."
+    },
+    "/users/{uid}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Tailoring orders owned by uid."
+    },
+    "/users/{uid}/orderItems/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Order garment line items owned by uid."
+    },
+    "/users/{uid}/statusHistory/{eventId}": {
+      "schema": { "$ref": "#/entities/StatusHistoryEvent" },
+      "description": "Append-only order item status transition history."
+    },
+    "/users/{uid}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Append-only immutable payment, refund, and reversal ledger."
+    },
+    "/users/{uid}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Tailoring expense entries (soft-archive only)."
+    },
+    "/users/{uid}/designImages/{imageId}": {
+      "schema": { "$ref": "#/entities/DesignImage" },
+      "description": "Design and cloth photo metadata."
+    },
+    "/users/{uid}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "Delivery reminder records per order item."
+    },
+    "/users/{uid}/workLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkLog" },
+      "description": "Append-only stitching duration logs."
+    },
+    "/users/{uid}/importJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/ImportJob" },
+      "description": "Non-destructive import and migration job tracking."
+    }
+  }
+}

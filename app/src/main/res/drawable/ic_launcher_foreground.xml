@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Top wooden flange of thread spool -->
+    <path
+        android:fillColor="#F7E7D3"
+        android:pathData="M34,29 C34,26.8 35.8,25 38,25 L70,25 C72.2,25 74,26.8 74,29 L74,33 C74,35.2 72.2,37 70,37 L38,37 C35.8,37 34,35.2 34,33 Z" />
+
+    <!-- Bottom wooden flange of thread spool -->
+    <path
+        android:fillColor="#F7E7D3"
+        android:pathData="M34,71 C34,68.8 35.8,67 38,67 L70,67 C72.2,67 74,68.8 74,71 L74,75 C74,77.2 72.2,79 70,79 L38,79 C35.8,79 34,77.2 34,75 Z" />
+
+    <!-- Wound cream thread cylinder -->
+    <path
+        android:fillColor="#F8F5EF"
+        android:pathData="M40,37 L68,37 L68,67 L40,67 Z" />
+
+    <!-- Subtle diagonal thread windings -->
+    <path
+        android:strokeColor="#365744"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M41,43 L67,40 M41,49 L67,46 M41,55 L67,52 M41,61 L67,58 M44,66 L67,63" />
+
+    <!-- Loose curving thread tail symbolizing 'Nool' (thread) -->
+    <path
+        android:strokeColor="#F7E7D3"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M67,62 C78,62 81,73 72,78 C64,82 54,84 44,82" />
+
+    <!-- Diagonal sewing needle accent -->
+    <path
+        android:strokeColor="#E7EDE3"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M28,74 L76,26" />
+    <path
+        android:fillColor="#274233"
+        android:pathData="M71.5,28.5 L74,26 L75.5,27.5 L73,30 Z" />
+</vector>

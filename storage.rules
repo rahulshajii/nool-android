@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Optional private Firebase Storage rules for Nool cloth/design photos.
+// Note: Firebase Storage requires a Blaze billing plan and is NOT enabled automatically.
+// When disabled, Nool stores design photos privately on-device and labels them as device-only.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isValidSegment(seg) {
+      return seg is string && seg.size() >= 1 && seg.size() <= 128 && seg.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidImageFile(fileName) {
+      return fileName is string && fileName.size() >= 5 && fileName.size() <= 140 &&
+        fileName.matches('^[a-zA-Z0-9_\\-]+\\.(jpg|jpeg|png|webp)$');
+    }
+
+    match /users/{uid}/orders/{orderId}/{itemId}/{fileName} {
+      allow read: if isOwner(uid) &&
+        isValidSegment(orderId) &&
+        isValidSegment(itemId) &&
+        isValidImageFile(fileName);
+
+      allow create, update: if isOwner(uid) &&
+        isValidSegment(orderId) &&
+        isValidSegment(itemId) &&
+        isValidImageFile(fileName) &&
+        request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
+
+      allow delete: if isOwner(uid) &&
+        isValidSegment(orderId) &&
+        isValidSegment(itemId) &&
+        isValidImageFile(fileName);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

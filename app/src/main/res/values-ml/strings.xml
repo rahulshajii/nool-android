@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">നൂൽ</string>
+    <string name="app_tagline">ഓരോ തയ്യലും ഭംഗിയായി ക്രമീകരിക്കാം.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">ഹോം</string>
+    <string name="nav_orders">ഓർഡറുകൾ</string>
+    <string name="nav_customers">ഉപഭോക്താക്കൾ</string>
+    <string name="nav_calendar">കലണ്ടർ</string>
+    <string name="nav_more">കൂടുതൽ</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">നൂലിലേക്ക് സ്വാഗതം</string>
+    <string name="onboarding_welcome_subtitle">നിങ്ങളുടെ സ്വന്തം തയ്യൽ നോട്ട്ബുക്ക് — സുരക്ഷിത ക്ലൗഡ് സിങ്കും ഓഫ്‌ലൈൻ സൗകര്യവും.</string>
+    <string name="onboarding_choose_language">ഭാഷ തിരഞ്ഞെടുക്കൂ</string>
+    <string name="onboarding_lang_malayalam">മലയാളം</string>
+    <string name="onboarding_lang_english">English</string>
+    <string name="onboarding_continue">തുടരുക</string>
+    <string name="onboarding_skip">ഇപ്പോൾ ഒഴിവാക്കുക</string>
+    <string name="onboarding_setup_title">തയ്യൽ വിവരങ്ങൾ ചേർക്കാം</string>
+    <string name="onboarding_setup_subtitle">ഇത് നിർബന്ധമല്ല — പിന്നീട് സെറ്റിംഗ്സിൽ മാറ്റാവുന്നതാണ്.</string>
+    <string name="onboarding_tailor_name_label">പേര് അല്ലെങ്കിൽ സ്ഥാപനത്തിന്റെ പേര്</string>
+    <string name="onboarding_tailor_name_hint">ഉദാ: അമ്മയുടെ തയ്യൽ</string>
+    <string name="onboarding_working_days_label">ജോലി ദിവസങ്ങൾ</string>
+    <string name="onboarding_currency_note">കറൻസി: ഇന്ത്യൻ രൂപ (₹ INR)</string>
+    <string name="onboarding_finish">നൂൽ തുടങ്ങാം</string>
+
+    <!-- Common Actions -->
+    <string name="action_new_order">പുതിയ ഓർഡർ</string>
+    <string name="action_save">സേവ് ചെയ്യുക</string>
+    <string name="action_cancel">റദ്ദാക്കുക</string>
+    <string name="action_edit">തിരുത്തുക</string>
+    <string name="action_delete">നീക്കം ചെയ്യുക</string>
+    <string name="action_archive">ആർക്കൈവ് ചെയ്യുക</string>
+    <string name="action_restore">തിരികെ കൊണ്ടുവരുക</string>
+    <string name="action_confirm">സ്ഥിരീകരിക്കുക</string>
+    <string name="action_back">തിരികെ</string>
+    <string name="action_close">അടയ്ക്കുക</string>
+    <string name="action_search">തിരയുക</string>
+    <string name="action_add">ചേർക്കുക</string>
+    <string name="action_share">പങ്കിടുക</string>
+    <string name="action_copy">കോപ്പി ചെയ്യുക</string>
+    <string name="action_call">വിളിക്കുക</string>
+    <string name="action_whatsapp">വാട്സ്ആപ്പ്</string>
+    <string name="action_view_all">എല്ലാം കാണുക</string>
+    <string name="action_retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="action_discard">ഒഴിവാക്കുക</string>
+    <string name="action_keep_editing">തിരുത്തൽ തുടരുക</string>
+    <string name="unsaved_changes_title">സേവ് ചെയ്യാത്ത വിവരങ്ങൾ ഒഴിവാക്കണോ?</string>
+    <string name="unsaved_changes_message">നിങ്ങൾ ചേർത്ത വിവരങ്ങൾ ഇതുവരെ സേവ് ചെയ്തിട്ടില്ല. പുറത്തുകടക്കണോ?</string>
+
+    <!-- Home Dashboard -->
+    <string name="greeting_morning">സുപ്രഭാതം</string>
+    <string name="greeting_afternoon">നമസ്കാരം</string>
+    <string name="greeting_evening">ശുഭസായാഹ്നം</string>
+    <string name="dashboard_active_orders">നടക്കുന്ന ഓർഡറുകൾ</string>
+    <string name="dashboard_due_today">ഇന്ന് കൊടുക്കേണ്ടവ</string>
+    <string name="dashboard_ready_items">തയ്യാറായ വസ്ത്രങ്ങൾ</string>
+    <string name="dashboard_outstanding">കിട്ടാനുള്ള തുക</string>
+    <string name="dashboard_quick_actions">വേഗത്തിലുള്ള സൗകര്യങ്ങൾ</string>
+    <string name="dashboard_action_measurements">അളവുകൾ</string>
+    <string name="dashboard_action_voice">ശബ്ദ ഓർഡർ</string>
+    <string name="dashboard_action_speak_summary">സംഗ്രഹം കേൾക്കുക</string>
+    <string name="dashboard_daily_summary">ഇന്ന്: %1$d കൊടുക്കാനുണ്ട്, %2$d വൈകി, %3$d തയ്യാർ</string>
+    <string name="dashboard_overdue_section">വൈകിയ ഓർഡറുകൾ</string>
+    <string name="dashboard_today_section">ഇന്ന് കൊടുക്കേണ്ടവ</string>
+    <string name="dashboard_recent_orders">സമീപകാല ഓർഡറുകൾ</string>
+    <string name="dashboard_empty_title">നിങ്ങളുടെ തയ്യൽ ബുക്ക് തയ്യാറാണ്</string>
+    <string name="dashboard_empty_subtitle">ആദ്യത്തെ ഉപഭോക്താവിനെയും ഓർഡറിനെയും ചേർക്കാൻ \"പുതിയ ഓർഡർ\" അമർത്തൂ.</string>
+    <string name="dashboard_no_due_today">ഇന്ന് കൊടുക്കേണ്ട ഓർഡറുകൾ ഒന്നുമില്ല.</string>
+
+    <!-- Customers & Wearers -->
+    <string name="customers_title">ഉപഭോക്താക്കൾ</string>
+    <string name="customers_search_hint">പേര്, ഫോൺ, ഓർഡർ നമ്പർ തിരയുക</string>
+    <string name="customers_add_new">പുതിയ ഉപഭോക്താവ്</string>
+    <string name="customers_show_archived">ആർക്കൈവ് ചെയ്തവ കാണിക്കുക</string>
+    <string name="customers_empty_title">ഉപഭോക്താക്കൾ ആരുമില്ല</string>
+    <string name="customers_empty_subtitle">അളവുകളും ഓർഡറുകളും സൂക്ഷിക്കാൻ ആദ്യത്തെ ഉപഭോക്താവിനെ ചേർക്കൂ.</string>
+    <string name="customer_name_label">ഉപഭോക്താവിന്റെ പേര് *</string>
+    <string name="customer_phone_label">ഫോൺ നമ്പർ (നിർബന്ധമല്ല)</string>
+    <string name="customer_phone_hint">ഉദാ: 98470 12345 അല്ലെങ്കിൽ +91…</string>
+    <string name="customer_address_label">വീട്ടുപേര് / വിലാസം (നിർബന്ധമല്ല)</string>
+    <string name="customer_notes_label">കുറിപ്പുകൾ (നിർബന്ധമല്ല)</string>
+    <string name="customer_duplicate_warning_title">സമാനമായ പേര്/നമ്പർ നിലവിലുണ്ട്</string>
+    <string name="customer_duplicate_warning_body">ഈ പേരിലോ ഫോൺ നമ്പറിലോ ഒരു ഉപഭോക്താവ് നിലവിലുണ്ട്: %1$s. പുതിയതായി സേവ് ചെയ്യണോ?</string>
+    <string name="customer_detail_tab_overview">വിവരങ്ങൾ</string>
+    <string name="customer_detail_tab_measurements">അളവുകൾ</string>
+    <string name="customer_detail_tab_orders">ഓർഡറുകൾ</string>
+    <string name="customer_detail_tab_payments">പണമിടപാട്</string>
+    <string name="customer_outstanding_label">ബാക്കി കിട്ടാനുള്ള തുക</string>
+    <string name="customer_wearers_title">കുടുംബാംഗങ്ങൾ / ധരിക്കുന്നവർ</string>
+    <string name="customer_add_wearer">കുടുംബാംഗത്തെ ചേർക്കുക</string>
+    <string name="wearer_self_default">സ്വന്തം</string>
+    <string name="wearer_name_label">പേര് *</string>
+    <string name="wearer_relationship_label">ബന്ധം (ഉദാ: മകൾ, മകൻ, അമ്മ)</string>
+    <string name="wearer_notes_label">കുറിപ്പുകൾ (നിർബന്ധമല്ല)</string>
+    <string name="customer_archive_confirm_title">ഉപഭോക്താവിനെ ആർക്കൈവ് ചെയ്യണോ?</string>
+    <string name="customer_archive_confirm_body">പഴയ ഓർഡറുകളും അളവുകളും പണമിടപാട് വിവരങ്ങളും സുരക്ഷിതമായി നിലനിൽക്കും.</string>
+    <string name="customer_archived_badge">ആർക്കൈവ് ചെയ്തത്</string>
+    <string name="error_name_required">ദയവായി പേര് നൽകുക.</string>
+
+    <!-- Measurements -->
+    <string name="measurements_title">അളവ് ബുക്ക്</string>
+    <string name="measurements_add_new">പുതിയ അളവ്</string>
+    <string name="measurements_revise">അളവ് പുതുക്കുക (പുതിയ പതിപ്പ്)</string>
+    <string name="measurements_version_label">പതിപ്പ് %1$d</string>
+    <string name="measurements_measured_on">അളന്നത്: %1$s</string>
+    <string name="measurements_unit_inches">ഇഞ്ച് (in)</string>
+    <string name="measurements_unit_cm">സെന്റിമീറ്റർ (cm)</string>
+    <string name="measurements_old_warning">ഈ അളവ് എടുത്തിട്ട് %1$d ദിവസത്തിലേറെയായി. വീണ്ടും ഉപയോഗിക്കുന്നതിന് മുമ്പ് ഉറപ്പാക്കൂ.</string>
+    <string name="measurements_compare">പതിപ്പുകൾ താരതമ്യം ചെയ്യുക</string>
+    <string name="measurements_history">പഴയ അളവുകൾ</string>
+    <string name="measurements_notes_label">ഫിറ്റിംഗ് കുറിപ്പുകൾ (നിർബന്ധമല്ല)</string>
+    <string name="measurements_empty">ഇതുവരെ അളവുകൾ സേവ് ചെയ്തിട്ടില്ല.</string>
+    <string name="measurements_partial_badge">ഭാഗിക അളവ്</string>
+    <string name="measurements_unusual_warning">ഈ അളവ് അസാധാരണമായി തോന്നുന്നു — ദയവായി ഒന്നുകൂടി പരിശോധിക്കൂ.</string>
+    <string name="measurements_negative_error">ശരിയായ പോസിറ്റീവ് അളവ് നൽകുക.</string>
+    <string name="measurements_snapshot_notice">ഓർഡറിൽ സേവ് ചെയ്ത അളവ് (പുതിയ മാറ്റങ്ങൾ ഇതിനെ ബാധിക്കില്ല)</string>
+    <string name="templates_title">വസ്ത്രങ്ങളും അളവ് ടെംപ്ലേറ്റുകളും</string>
+    <string name="templates_add_garment">പുതിയ വസ്ത്ര തരം</string>
+    <string name="templates_add_field">പുതിയ അളവ് ഫീൽഡ്</string>
+    <string name="templates_default_rate">സാധാരണ നിരക്ക് (₹)</string>
+    <string name="templates_est_minutes">തയ്യൽ സമയം (മിനിറ്റ്)</string>
+    <string name="templates_field_name_en">ഫീൽഡ് പേര് (English)</string>
+    <string name="templates_field_name_ml">ഫീൽഡ് പേര് (മലയാളം)</string>
+
+    <!-- Orders -->
+    <string name="orders_title">ഓർഡറുകൾ</string>
+    <string name="orders_search_hint">ഓർഡർ നമ്പർ, പേര്, വസ്ത്രം തിരയുക</string>
+    <string name="orders_filter_all">എല്ലാം</string>
+    <string name="orders_filter_pending">തുടങ്ങാനുള്ളവ</string>
+    <string name="orders_filter_in_progress">നടക്കുന്നവ</string>
+    <string name="orders_filter_ready">തയ്യാറായവ</string>
+    <string name="orders_filter_delivered">കൊടുത്തവ</string>
+    <string name="orders_filter_overdue">വൈകിയവ</string>
+    <string name="orders_filter_cancelled">റദ്ദാക്കിയവ</string>
+    <string name="orders_sort_due_date">ക്രമം: കൊടുക്കേണ്ട തീയതി</string>
+    <string name="orders_sort_newest">ക്രമം: പുതിയത് ആദ്യം</string>
+    <string name="orders_empty_title">ഓർഡറുകൾ ഒന്നുമില്ല</string>
+    <string name="orders_empty_subtitle">പുതിയ തയ്യൽ ജോലി ചേർക്കാൻ \"പുതിയ ഓർഡർ\" അമർത്തൂ.</string>
+
+    <!-- New Order Flow -->
+    <string name="new_order_title">പുതിയ ഓർഡർ</string>
+    <string name="new_order_step_customer">1. ഉപഭോക്താവ്</string>
+    <string name="new_order_step_items">2. വസ്ത്രങ്ങളും അളവുകളും</string>
+    <string name="new_order_step_payment">3. തുകയും അഡ്വാൻസും</string>
+    <string name="new_order_select_customer">ഉപഭോക്താവിനെ തിരഞ്ഞെടുക്കുക</string>
+    <string name="new_order_create_inline">പുതിയ ഉപഭോക്താവിനെ ചേർക്കുക</string>
+    <string name="new_order_add_item">മറ്റൊരു വസ്ത്രം കൂടി ചേർക്കുക</string>
+    <string name="new_order_wearer_label">ആർക്ക് വേണ്ടിയാണ്</string>
+    <string name="new_order_garment_label">വസ്ത്രത്തിന്റെ തരം</string>
+    <string name="new_order_quantity_label">എണ്ണം</string>
+    <string name="new_order_unit_rate_label">ഒന്നിന്റെ തയ്യൽ കൂലി (₹)</string>
+    <string name="new_order_extras_label">അധിക ചെലവ് / ലൈനിംഗ് (₹)</string>
+    <string name="new_order_discount_label">കുറവ് (₹)</string>
+    <string name="new_order_due_date_label">കൊടുക്കേണ്ട തീയതി</string>
+    <string name="new_order_trial_date_label">ട്രയൽ തീയതി (നിർബന്ധമല്ല)</string>
+    <string name="new_order_instructions_label">തയ്യൽ നിർദ്ദേശങ്ങൾ / കഴുത്തിന്റെ ഡിസൈൻ</string>
+    <string name="new_order_measurement_reuse">സേവ് ചെയ്ത അളവ് ഉപയോഗിക്കുക</string>
+    <string name="new_order_measurement_record">പുതിയ അളവ് എടുക്കുക</string>
+    <string name="new_order_measurement_skip">പിന്നീട് അളക്കാം</string>
+    <string name="new_order_advance_label">അഡ്വാൻസ് തുക (₹, നിർബന്ധമല്ല)</string>
+    <string name="new_order_payment_method">പണം ലഭിച്ച രീതി</string>
+    <string name="new_order_notes_label">ഓർഡർ കുറിപ്പുകൾ (നിർബന്ധമല്ല)</string>
+    <string name="new_order_save_confirm">ഓർഡർ ഉറപ്പാക്കി സേവ് ചെയ്യുക</string>
+    <string name="new_order_save_draft">ഡ്രാഫ്റ്റായി സൂക്ഷിക്കുക</string>
+    <string name="new_order_created_title">ഓർഡർ സേവ് ചെയ്തു!</string>
+    <string name="new_order_cloth_tag_hint">തുണിക്കെട്ടിൽ ഈ നമ്പർ എഴുതി വെക്കൂ:</string>
+    <string name="new_order_workload_warning">ജോലിത്തിരക്ക്: %2$s-ന് മുമ്പ് %1$d മണിക്കൂർ ജോലിയുണ്ട് (ലഭ്യമായ സമയം %3$d മണിക്കൂർ). നിർദ്ദേശിക്കുന്ന തീയതി: %4$s. വേണമെങ്കിൽ നിങ്ങളുടെ തീയതി തന്നെ വയ്ക്കാം.</string>
+    <string name="new_order_error_no_customer">ദയവായി ഉപഭോക്താവിനെ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="new_order_error_no_items">കുറഞ്ഞത് ഒരു വസ്ത്രമെങ്കിലും ചേർക്കുക.</string>
+    <string name="new_order_error_invalid_qty">എണ്ണം കുറഞ്ഞത് 1 ആയിരിക്കണം.</string>
+
+    <!-- Statuses -->
+    <string name="status_received">ലഭിച്ചു</string>
+    <string name="status_cutting">കട്ടിംഗ്</string>
+    <string name="status_stitching">തയ്ക്കുന്നു</string>
+    <string name="status_trial">ട്രയൽ / തിരുത്തൽ</string>
+    <string name="status_ready">തയ്യാർ</string>
+    <string name="status_delivered">കൊടുത്തു</string>
+    <string name="status_cancelled">റദ്ദാക്കി</string>
+    <string name="status_draft">ഡ്രാഫ്റ്റ്</string>
+    <string name="status_partially_delivered">ഭാഗികമായി കൊടുത്തു</string>
+    <string name="status_in_progress">നടക്കുന്നു</string>
+    <string name="status_pending">തുടങ്ങാനുണ്ട്</string>
+    <string name="status_overdue">വൈകി</string>
+
+    <!-- Payment Statuses & Methods -->
+    <string name="payment_unpaid">കൊടുത്തിട്ടില്ല</string>
+    <string name="payment_partially_paid">ഭാഗികമായി ലഭിച്ചു</string>
+    <string name="payment_paid">പൂർണ്ണമായി ലഭിച്ചു</string>
+    <string name="payment_refund_due">തിരികെ നൽകാനുണ്ട്</string>
+    <string name="payment_method_cash">പണം (Cash)</string>
+    <string name="payment_method_upi">യു.പി.ഐ (UPI)</string>
+    <string name="payment_method_bank">ബാങ്ക്</string>
+    <string name="payment_method_other">മറ്റുള്ളവ</string>
+    <string name="payment_type_receipt">ലഭിച്ച തുക</string>
+    <string name="payment_type_refund">തിരികെ നൽകിയത്</string>
+    <string name="payment_type_reversal">തിരുത്തൽ</string>
+
+    <!-- Order Detail -->
+    <string name="order_detail_title">ഓർഡർ വിവരങ്ങൾ</string>
+    <string name="order_detail_received_on">ലഭിച്ച തീയതി: %1$s</string>
+    <string name="order_detail_next_stage">അടുത്ത ഘട്ടം: %1$s</string>
+    <string name="order_detail_change_status">നില മാറ്റുക</string>
+    <string name="order_detail_record_payment">പണം രേഖപ്പെടുത്തുക</string>
+    <string name="order_detail_record_refund">റീഫണ്ട് രേഖപ്പെടുത്തുക</string>
+    <string name="order_detail_share_customer">സന്ദേശം അയയ്ക്കുക</string>
+    <string name="order_detail_share_tag">തുണി ടാഗ് പങ്കിടുക</string>
+    <string name="order_detail_total">ആകെ തുക</string>
+    <string name="order_detail_net_paid">ലഭിച്ച തുക</string>
+    <string name="order_detail_balance">ബാക്കി തുക</string>
+    <string name="order_detail_refund_due">തിരികെ കൊടുക്കേണ്ട തുക</string>
+    <string name="order_detail_photos">തുണി &amp; ഡിസൈൻ ഫോട്ടോകൾ</string>
+    <string name="order_detail_add_photo_gallery">ഗാലറിയിൽ നിന്ന്</string>
+    <string name="order_detail_add_photo_camera">ക്യാമറ</string>
+    <string name="order_detail_status_history">നില മാറ്റങ്ങളുടെ ചരിത്രം</string>
+    <string name="order_detail_log_work">തയ്ച്ച സമയം ചേർക്കുക</string>
+    <string name="order_detail_cancel_item">വസ്ത്രം റദ്ദാക്കുക</string>
+    <string name="order_detail_cancel_settlement_label">റദ്ദാക്കിയതിന് സമ്മതിച്ച കൂലി (₹)</string>
+    <string name="order_detail_cancel_reason_label">റദ്ദാക്കാനുള്ള കാരണം</string>
+    <string name="order_detail_confirm_draft">ഡ്രാഫ്റ്റ് ഓർഡർ ഉറപ്പാക്കുക</string>
+
+    <!-- Photos -->
+    <string name="photo_type_cloth">തുണി</string>
+    <string name="photo_type_reference">ഡിസൈൻ മാതൃക</string>
+    <string name="photo_type_completed">തയ്ച്ച വസ്ത്രം</string>
+    <string name="photo_caption_label">കുറിപ്പ് (നിർബന്ധമല്ല)</string>
+    <string name="photo_missing_file">ഫോട്ടോ ഫോണിൽ കണ്ടെത്താനായില്ല.</string>
+    <string name="photo_remove_confirm">ഈ ഫോട്ടോ ഓർഡറിൽ നിന്ന് നീക്കം ചെയ്യണോ?</string>
+    <string name="photo_camera_unavailable">ഈ ഫോണിൽ ക്യാമറ ലഭ്യമല്ല. ഗാലറിയിൽ നിന്ന് ഫോട്ടോ തിരഞ്ഞെടുക്കാം.</string>
+    <string name="photo_camera_denied">ക്യാമറ അനുമതി ലഭിച്ചില്ല. ഗാലറിയിൽ നിന്ന് ഫോട്ടോ ചേർക്കാവുന്നതാണ്.</string>
+
+    <!-- Payments & Expenses -->
+    <string name="payments_title">പണമിടപാട് കണക്ക്</string>
+    <string name="payment_amount_label">തുക (₹)</string>
+    <string name="payment_notes_label">കുറിപ്പ് (നിർബന്ധമല്ല)</string>
+    <string name="payment_error_invalid_amount">പൂജ്യത്തേക്കാൾ വലിയ തുക നൽകുക.</string>
+    <string name="payment_error_refund_exceeds">ലഭിച്ച തുകയേക്കാൾ (%1$s) കൂടുതൽ റീഫണ്ട് നൽകാനാവില്ല.</string>
+    <string name="payment_overpayment_title">ബാക്കി തുകയേക്കാൾ കൂടുതലാണ്</string>
+    <string name="payment_overpayment_body">ഈ തുക ബാക്കിയുള്ളതിനേക്കാൾ (%1$s) കൂടുതലാണ്. അധിക തുക തിരികെ നൽകേണ്ടതായി രേഖപ്പെടുത്തും. തുടരണോ?</string>
+    <string name="payment_reverse_confirm">ഈ ഇടപാടിന് തിരുത്തൽ (reversal) രേഖപ്പെടുത്തണോ? പഴയ രേഖ ചരിത്രത്തിൽ നിലനിൽക്കും.</string>
+    <string name="expenses_title">ചെലവുകൾ</string>
+    <string name="expenses_add_new">ചെലവ് ചേർക്കുക</string>
+    <string name="expenses_empty">ചെലവുകൾ ഒന്നും ചേർത്തിട്ടില്ല.</string>
+    <string name="expense_category_thread">നൂൽ</string>
+    <string name="expense_category_needles">സൂചി</string>
+    <string name="expense_category_electricity">വൈദ്യുതി</string>
+    <string name="expense_category_maintenance">മെഷീൻ അറ്റകുറ്റപ്പണി</string>
+    <string name="expense_category_materials">ലൈനിംഗ് / സാധനങ്ങൾ</string>
+    <string name="expense_category_other">മറ്റുള്ളവ</string>
+
+    <!-- Calendar & Reminders -->
+    <string name="calendar_title">കൊടുക്കേണ്ട തീയതികൾ</string>
+    <string name="calendar_view_month">മാസം</string>
+    <string name="calendar_view_agenda">പട്ടിക</string>
+    <string name="calendar_no_items_date">ഈ ദിവസം കൊടുക്കേണ്ട ഓർഡറുകളൊന്നുമില്ല.</string>
+    <string name="calendar_trial_badge">ട്രയൽ</string>
+    <string name="calendar_delivery_badge">ഡെലിവറി</string>
+    <string name="reminder_channel_name">ഡെലിവറി ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="reminder_channel_desc">വസ്ത്രങ്ങൾ കൊടുക്കേണ്ട ദിവസത്തെ ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="reminder_day_before_title">നാളെ കൊടുക്കേണ്ടത്: %1$s</string>
+    <string name="reminder_due_day_title">ഇന്ന് കൊടുക്കേണ്ടത്: %1$s</string>
+    <string name="reminder_notification_body">%3$s-ന്റെ %1$s (%2$d) — ഓർഡർ %4$s</string>
+    <string name="reminder_permission_denied">നോട്ടിഫിക്കേഷൻ ഓഫ് ആണ്. ഇന്നും വൈകിയതുമായ ഓർഡറുകൾ ആപ്പിൽ എപ്പോഴും കാണാം.</string>
+
+    <!-- WhatsApp & Message Sharing -->
+    <string name="share_dialog_title">ഉപഭോക്താവിന് സന്ദേശം</string>
+    <string name="share_template_received">ഓർഡർ ലഭിച്ചു</string>
+    <string name="share_template_ready">തയ്യാർ</string>
+    <string name="share_template_date_change">തീയതി മാറ്റം</string>
+    <string name="share_template_payment">തുക ഓർമ്മപ്പെടുത്തൽ</string>
+    <string name="share_preview_label">അയയ്ക്കുന്നതിന് മുമ്പ് തിരുത്താം</string>
+    <string name="share_privacy_note">സ്വകാര്യ ശരീര അളവുകൾ സന്ദേശത്തിൽ ഒരിക്കലും ചേർക്കില്ല.</string>
+    <string name="share_open_whatsapp">വാട്സ്ആപ്പിൽ തുറക്കുക</string>
+    <string name="share_other_apps">മറ്റ് ആപ്പിൽ പങ്കിടുക</string>
+    <string name="share_copied">സന്ദേശം കോപ്പി ചെയ്തു</string>
+    <string name="share_whatsapp_missing">വാട്സ്ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. പകരം പങ്കിടുകയോ കോപ്പി ചെയ്യുകയോ ആകാം.</string>
+    <string name="msg_template_received">നമസ്കാരം %1$s, നിങ്ങളുടെ ഓർഡർ %2$s (%3$s) ലഭിച്ചു. കൊടുക്കേണ്ട തീയതി: %4$s. ആകെ: %5$s, ബാക്കി: %6$s. നന്ദി!</string>
+    <string name="msg_template_ready">നമസ്കാരം %1$s, നിങ്ങളുടെ %2$s തയ്ച്ചു കഴിഞ്ഞു. സൗകര്യം പോലെ വന്ന് വാങ്ങാവുന്നതാണ്. ബാക്കി തുക: %3$s. നന്ദി!</string>
+    <string name="msg_template_ready_paid">നമസ്കാരം %1$s, നിങ്ങളുടെ %2$s തയ്ച്ചു കഴിഞ്ഞു. സൗകര്യം പോലെ വന്ന് വാങ്ങാവുന്നതാണ്. നന്ദി!</string>
+    <string name="msg_template_date_change">നമസ്കാരം %1$s, നിങ്ങളുടെ ഓർഡർ %2$s (%3$s) കൊടുക്കേണ്ട തീയതി %4$s ആയി മാറ്റിയിട്ടുണ്ട്. നന്ദി!</string>
+    <string name="msg_template_payment">നമസ്കാരം %1$s, നിങ്ങളുടെ ഓർഡർ %3$s (%4$s) ഇനത്തിൽ %2$s ബാക്കിയുണ്ട്. സൗകര്യം പോലെ നൽകാവുന്നതാണ്. നന്ദി!</string>
+
+    <!-- Reports -->
+    <string name="reports_title">വരവും ചെലവും</string>
+    <string name="reports_range_today">ഇന്ന്</string>
+    <string name="reports_range_week">ഈ ആഴ്ച</string>
+    <string name="reports_range_month">ഈ മാസം</string>
+    <string name="reports_range_custom">തീയതി</string>
+    <string name="reports_cash_received">കയ്യിൽ കിട്ടിയ തുക</string>
+    <string name="reports_expenses">ചെലവുകൾ</string>
+    <string name="reports_cash_surplus">മിച്ചം (വരവ് − ചെലവ്)</string>
+    <string name="reports_order_value">പുതിയ ഓർഡർ മൂല്യം</string>
+    <string name="reports_outstanding_now">ആകെ കിട്ടാനുള്ള ബാക്കി</string>
+    <string name="reports_garment_breakdown">വസ്ത്രങ്ങളുടെ കണക്ക്</string>
+    <string name="reports_export_csv">CSV ആയി സേവ് ചെയ്യുക</string>
+    <string name="reports_export_success">CSV റിപ്പോർട്ട് സേവ് ചെയ്തു.</string>
+    <string name="reports_export_failed">CSV സേവ് ചെയ്യാനായില്ല.</string>
+    <string name="reports_empty">ഈ കാലയളവിൽ വരവോ ചെലവോ രേഖപ്പെടുത്തിയിട്ടില്ല.</string>
+
+    <!-- Settings & Backup -->
+    <string name="more_title">കൂടുതൽ</string>
+    <string name="settings_title">സെറ്റിംഗ്സ്</string>
+    <string name="settings_language">ഭാഷ</string>
+    <string name="settings_appearance">തീം</string>
+    <string name="settings_theme_system">ഫോണിന്റെ തീം</string>
+    <string name="settings_theme_light">വെളിച്ചം (Light)</string>
+    <string name="settings_theme_dark">ഇരുട്ട് (Dark)</string>
+    <string name="settings_units">അളവ് യൂണിറ്റ്</string>
+    <string name="settings_reminders">ഓർമ്മപ്പെടുത്തലുകൾ</string>
+    <string name="settings_reminders_enabled">ഡെലിവറി ഓർമ്മപ്പെടുത്തൽ ഓൺ ആക്കുക</string>
+    <string name="settings_reminder_day_before">തലേദിവസം ഓർമ്മിപ്പിക്കേണ്ട സമയം (മണിക്കൂർ)</string>
+    <string name="settings_reminder_due_day">അന്നേ ദിവസം ഓർമ്മിപ്പിക്കേണ്ട സമയം (മണിക്കൂർ)</string>
+    <string name="settings_workload">ദിവസേനയുള്ള ജോലി സമയം</string>
+    <string name="settings_daily_minutes">ഒരു ദിവസത്തെ തയ്യൽ സമയം (മിനിറ്റ്)</string>
+    <string name="settings_old_measurement_days">പഴയ അളവ് മുന്നറിയിപ്പ് (ദിവസങ്ങൾ)</string>
+    <string name="settings_app_lock">ആപ്പ് ലോക്ക് (PIN / വിരലടയാളം)</string>
+    <string name="settings_app_lock_subtitle">നൂൽ തുറക്കുമ്പോൾ ഫോൺ ലോക്ക് ചോദിക്കുക</string>
+    <string name="settings_app_lock_unavailable">ആദ്യം ഫോൺ സെറ്റിംഗ്സിൽ സ്ക്രീൻ ലോക്ക് സജ്ജമാക്കുക.</string>
+    <string name="app_lock_screen_title">നൂൽ ലോക്ക് ചെയ്തിരിക്കുന്നു</string>
+    <string name="app_lock_unlock_button">തുറക്കുക</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_title">സിങ്കും ബാക്കപ്പും</string>
+    <string name="backup_privacy_notice">സിങ്ക് ചെയ്ത ഉപഭോക്താക്കൾ, അളവുകൾ, ഓർഡറുകൾ, പണമിടപാടുകൾ, ചെലവുകൾ എന്നിവ പുതിയ ഫോണിൽ ഇതേ ഗൂഗിൾ അക്കൗണ്ട് വഴി തിരികെ ലഭിക്കും. സിങ്ക് ആകാത്ത മാറ്റങ്ങളും ഫോണിലെ ഫോട്ടോകളും ബാക്കപ്പ് എടുക്കാതെ ക്ലൗഡിൽ ഉണ്ടാകില്ല.</string>
+    <string name="backup_password_label">ബാക്കപ്പ് പാസ്‌വേഡ് (സുരക്ഷയ്ക്ക് ശുപാർശ ചെയ്യുന്നു)</string>
+    <string name="backup_create_encrypted">സുരക്ഷിത ബാക്കപ്പ് എടുക്കുക</string>
+    <string name="backup_create_unencrypted">പാസ്‌വേഡ് ഇല്ലാതെ ബാക്കപ്പ്</string>
+    <string name="backup_unencrypted_warning_title">പാസ്‌വേഡ് ഇല്ലാത്ത ബാക്കപ്പ് മുന്നറിയിപ്പ്</string>
+    <string name="backup_unencrypted_warning_body">പാസ്‌വേഡ് ഇല്ലെങ്കിൽ ഈ ഫയൽ കിട്ടുന്ന ആർക്കും ഉപഭോക്താക്കളുടെ ഫോൺ നമ്പറും അളവുകളും ഫോട്ടോകളും കാണാനാകും. തുടരണോ?</string>
+    <string name="backup_restore_button">ബാക്കപ്പ് ഫയലിൽ നിന്ന് ചേർക്കുക</string>
+    <string name="backup_restore_password_prompt">ഈ ബാക്കപ്പ് തുറക്കാൻ പാസ്‌വേഡ് നൽകുക</string>
+    <string name="backup_restore_summary_title">ക്ലൗഡിലേക്ക് ഇമ്പോർട്ട് ഉറപ്പാക്കുക</string>
+    <string name="backup_restore_summary_body">ഈ ബാക്കപ്പിൽ %1$d ഉപഭോക്താക്കൾ, %2$d ഓർഡറുകൾ, %3$d പണമിടപാടുകൾ, %4$d ചെലവുകൾ, %5$d ഫോട്ടോകൾ ഉണ്ട്.\n\nഇല്ലാത്ത വിവരങ്ങൾ മാത്രം നിങ്ങളുടെ നൂൽ ക്ലൗഡ് അക്കൗണ്ടിലേക്ക് സുരക്ഷിതമായി ചേർക്കും. നിലവിലുള്ള ക്ലൗഡ് വിവരങ്ങൾ മായ്ക്കില്ല.</string>
+    <string name="backup_success">ബാക്കപ്പ് വിജയകരമായി സേവ് ചെയ്തു.</string>
+    <string name="backup_restore_success">വിവരങ്ങൾ ക്ലൗഡ് അക്കൗണ്ടിലേക്ക് ചേർക്കുകയും ഓർമ്മപ്പെടുത്തലുകൾ പുതുക്കുകയും ചെയ്തു.</string>
+    <string name="backup_error_corrupt">ബാക്കപ്പ് ഫയൽ തകരാറിലോ അനുയോജ്യമല്ലാത്തതോ ആണ്. നിലവിലുള്ള വിവരങ്ങൾക്ക് മാറ്റമില്ല.</string>
+    <string name="backup_error_wrong_password">പാസ്‌വേഡ് തെറ്റാണ് അല്ലെങ്കിൽ ഫയൽ തകരാറിലാണ്.</string>
+
+    <!-- Voice & Audio (Milestone D) -->
+    <string name="voice_title">മലയാളം ശബ്ദ ഓർഡർ</string>
+    <string name="voice_hint">ഉദാ: \"അനിതയുടെ മൂന്ന് ബ്ലൗസ്, ഒന്നിന് 450 രൂപ, വെള്ളിയാഴ്ച കൊടുക്കണം, 500 രൂപ അഡ്വാൻസ് കിട്ടി\"</string>
+    <string name="voice_privacy_note">ശബ്ദം തിരിച്ചറിയാൻ ഫോണിന്റെ സ്പീച്ച് സേവനം ഉപയോഗിക്കുന്നു (ഫോൺ ക്രമീകരണം അനുസരിച്ച് ഇന്റർനെറ്റ് വേണ്ടിവരാം). സാധാരണ ടൈപ്പ് ചെയ്തുള്ള ഓർഡർ എപ്പോഴും ഓഫ്‌ലൈനിൽ പ്രവർത്തിക്കും.</string>
+    <string name="voice_tap_to_speak">സംസാരിക്കാൻ അമർത്തുക</string>
+    <string name="voice_listening">കേൾക്കുന്നു…</string>
+    <string name="voice_unavailable">ഈ ഫോണിൽ ശബ്ദ സേവനം ലഭ്യമല്ല. ദയവായി സാധാരണ ഓർഡർ ഫോം ഉപയോഗിക്കുക.</string>
+    <string name="voice_mic_denied">മൈക്രോഫോൺ അനുമതി ലഭിച്ചില്ല. സാധാരണ രീതിയിൽ ഓർഡർ ചേർക്കാവുന്നതാണ്.</string>
+    <string name="voice_apply_draft">പരിശോധിച്ച് ഓർഡർ ഫോമിലേക്ക് മാറ്റുക</string>
+    <string name="tts_summary_malayalam">ഇന്ന് %1$d ഡ്രസ്സ് കൊടുക്കാനുണ്ട്. %2$d എണ്ണം വൈകിയിരിക്കുന്നു. %3$d എണ്ണം തയ്യാറാണ്.</string>
+    <string name="tts_summary_english">You have %1$d items due today, %2$d overdue, and %3$d ready for pickup.</string>
+    <string name="tts_unavailable">മലയാളം ശബ്ദ വായന ഈ ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. എഴുത്തായി സംഗ്രഹം കാണിക്കുന്നു.</string>
+
+    <!-- Help & About -->
+    <string name="help_title">സഹായവും സ്വകാര്യതയും</string>
+    <string name="help_offline_heading">സ്വകാര്യ ക്ലൗഡ് സിങ്കും ഓഫ്‌ലൈൻ സൗകര്യവും</string>
+    <string name="help_offline_body">നിങ്ങളുടെ ഉപഭോക്താക്കളുടെ വിവരങ്ങളും അളവുകളും ഓർഡറുകളും കണക്കുകളും നിങ്ങളുടെ ഗൂഗിൾ അക്കൗണ്ടിൽ സുരക്ഷിതമായി ക്ലൗഡ് ഫയർസ്റ്റോറിൽ സൂക്ഷിക്കുന്നു. സിങ്ക് ചെയ്ത വിവരങ്ങൾ ഓഫ്‌ലൈനിലും കാണാം; പുതിയ മാറ്റങ്ങൾ ഇന്റർനെറ്റ് വരുമ്പോൾ തനിയെ സിങ്ക് ആകും. ഡിസൈൻ ഫോട്ടോകൾ ഈ ഫോണിൽ മാത്രമേ സൂക്ഷിക്കൂ.</string>
+    <string name="help_backup_heading">നോട്ട്ബുക്ക് സുരക്ഷിതമാക്കാം</string>
+    <string name="help_backup_body">പുതിയ ഫോണിൽ ഇതേ ഗൂഗിൾ അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്താൽ സിങ്ക് ചെയ്ത വിവരങ്ങൾ തിരികെ ലഭിക്കും. സൈൻ ഔട്ട് ചെയ്താൽ ക്ലൗഡ് വിവരങ്ങൾ നഷ്ടപ്പെടില്ല. ഫോട്ടോകൾ ഉൾപ്പെടെയുള്ള പൂർണ്ണ ബാക്കപ്പിന് കൂടുതൽ → സിങ്കും ബാക്കപ്പും ഉപയോഗിക്കൂ.</string>
+    <string name="help_cloth_tag_heading">തുണിക്കെട്ട് നമ്പർ</string>
+    <string name="help_cloth_tag_body">ഓരോ ഓർഡറിനും NOOL-2026-A1B2C3 പോലെ ഒരു നമ്പർ ലഭിക്കും. ഇത് ഒരു കടലാസിൽ എഴുതി തുണിക്കെട്ടിൽ കുത്തിവെച്ചാൽ വേഗത്തിൽ തിരിച്ചറിയാം.</string>
+
+    <!-- Firebase Authentication & Cloud Sync -->
+    <string name="auth_title">നോട്ട്ബുക്ക് സുരക്ഷിതമാക്കാൻ സൈൻ ഇൻ ചെയ്യൂ</string>
+    <string name="auth_subtitle">നിങ്ങളുടെ ഗൂഗിൾ അക്കൗണ്ട് ഉപയോഗിച്ച് ഒരിക്കൽ സൈൻ ഇൻ ചെയ്താൽ വിവരങ്ങൾ സ്വകാര്യമായി ക്ലൗഡിൽ സൂക്ഷിക്കാനും പുതിയ ഫോണിൽ തിരികെ എടുക്കാനും കഴിയും. ആദ്യ സൈൻ ഇന്നിന് ഇന്റർനെറ്റ് ആവശ്യമാണ്; ശേഷം ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കും.</string>
+    <string name="auth_sign_in_google">Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക</string>
+    <string name="auth_signing_in">സൈൻ ഇൻ ചെയ്യുന്നു…</string>
+    <string name="auth_offline_banner">ആദ്യ തവണ സൈൻ ഇൻ ചെയ്യാനും ക്ലൗഡിൽ നിന്ന് വിവരങ്ങൾ എടുക്കാനും ഇന്റർനെറ്റ് ആവശ്യമാണ്. ഇന്റർനെറ്റ് ഓൺ ആക്കി വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="auth_privacy_bullets">• നിങ്ങളുടെ ഗൂഗിൾ അക്കൗണ്ടിന് മാത്രമേ ഈ വിവരങ്ങൾ കാണാനും മാറ്റാനും കഴിയൂ.\n• സൈൻ ഔട്ട് ചെയ്താൽ ക്ലൗഡിലെ വിവരങ്ങൾ മായ്ക്കപ്പെടില്ല.\n• തുണി/ഡിസൈൻ ഫോട്ടോകൾ ഈ ഫോണിൽ മാത്രം സൂക്ഷിക്കും (ക്ലൗഡ് ഫോട്ടോ സ്റ്റോറേജ് ഓഫ് ആണ്).</string>
+    <string name="auth_account_section">സൈൻ ഇൻ ചെയ്ത അക്കൗണ്ട്</string>
+    <string name="auth_sign_out">സൈൻ ഔട്ട്</string>
+    <string name="auth_sign_out_title">നൂലിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യണോ?</string>
+    <string name="auth_sign_out_body">സിങ്ക് ചെയ്ത വിവരങ്ങൾ നിങ്ങളുടെ ഗൂഗിൾ ക്ലൗഡ് അക്കൗണ്ടിൽ സുരക്ഷിതമായി തുടരും; ഒന്നും മായ്ക്കില്ല.</string>
+    <string name="auth_sign_out_unsynced_warning">ക്ലൗഡിലേക്ക് ഇതുവരെ സിങ്ക് ആകാത്ത ചില മാറ്റങ്ങൾ ഈ ഫോണിലുണ്ട്. ആദ്യം ഇന്റർനെറ്റ് ഓൺ ആക്കി സിങ്ക് പൂർത്തിയാക്കാൻ ശുപാർശ ചെയ്യുന്നു.</string>
+    <string name="auth_sign_out_anyway">എന്തായാലും സൈൻ ഔട്ട് ചെയ്യുക</string>
+    <string name="sync_status_synced">സിങ്ക് പൂർത്തിയായി</string>
+    <string name="sync_status_pending">ഫോണിൽ സേവ് ചെയ്തു – സിങ്ക് ആകാൻ കാത്തിരിക്കുന്നു</string>
+    <string name="sync_status_offline">ഓഫ്‌ലൈൻ</string>
+    <string name="sync_status_error">സിങ്ക് പരാജയപ്പെട്ടു – പരിശോധിക്കൂ</string>
+    <string name="sync_last_confirmed">അവസാന സിങ്ക്: %1$s</string>
+    <string name="sync_never">ഇതുവരെ സ്ഥിരീകരിച്ചിട്ടില്ല</string>
+    <string name="sync_refresh_now">ഇപ്പോൾ സിങ്ക് പരിശോധിക്കുക</string>
+    <string name="sync_local_photos_label">ഈ ഫോണിൽ മാത്രമുള്ള ഫോട്ടോകൾ: %1$d (ക്ലൗഡ് സ്റ്റോറേജ് ഓഫ്)</string>
+    <string name="photo_device_only_badge">ഈ ഫോണിൽ മാത്രം</string>
+    <string name="sync_offline_search_note">ഓഫ്‌ലൈൻ മോഡ്: ഫോണിൽ ക്യാഷ് ചെയ്ത വിവരങ്ങൾ കാണിക്കുന്നു.</string>
+    <string name="payment_online_required">റീഫണ്ടും പണമിടപാട് തിരുത്തലും നടത്താൻ ഇന്റർനെറ്റ് ആവശ്യമാണ്. ഇന്റർനെറ്റ് ഓൺ ആക്കി വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="migration_title">പഴയ ഫോൺ വിവരങ്ങൾ ക്ലൗഡിലേക്ക് മാറ്റാം</string>
+    <string name="migration_body">ഈ ഫോണിൽ മുൻപ് സേവ് ചെയ്ത %1$d ഉപഭോക്താക്കളും %2$d ഓർഡറുകളും കണ്ടെത്തി. ഇവ നിങ്ങളുടെ ക്ലൗഡ് അക്കൗണ്ടിലേക്ക് സുരക്ഷിതമായി പകർത്തണോ? ഫോണിലെ പഴയ പകർപ്പ് മായ്ക്കില്ല.</string>
+    <string name="migration_button">വിവരങ്ങൾ ക്ലൗഡിലേക്ക് പകർത്തുക</string>
+    <string name="migration_success">%1$d രേഖകൾ ക്ലൗഡ് അക്കൗണ്ടിലേക്ക് പകർത്തി.</string>
+    <string name="migration_failed">വിവരങ്ങൾ പകർത്തുന്നത് പൂർത്തിയായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="import_progress_label">%2$d-ൽ %1$d രേഖകൾ ചേർത്തു…</string>
+    <string name="import_online_required">ബാക്കപ്പ് ക്ലൗഡിലേക്ക് ഇമ്പോർട്ട് ചെയ്യാൻ ഇന്റർനെറ്റ് ആവശ്യമാണ്.</string>
+    <string name="backup_export_scope_server">ബാക്കപ്പ് തരം: ക്ലൗഡ് സ്ഥിരീകരിച്ച പൂർണ്ണ പകർപ്പ്</string>
+    <string name="backup_export_scope_cache">ബാക്കപ്പ് തരം: ഫോണിലെ ക്യാഷ് പകർപ്പ് (ചില മാറ്റങ്ങൾ സിങ്ക് ആകാനുണ്ടാകാം)</string>
+    <string name="sync_error_quota">ക്ലൗഡ് ഡാറ്റാബേസിന്റെ ഇന്നത്തെ പരിധി കഴിഞ്ഞു. നാളെ പുനരാരംഭിക്കും; ഫോണിലെ വിവരങ്ങൾ ഇപ്പോഴും കാണാം.</string>
+    <string name="sync_error_permission">അനുമതി നിരസിച്ചു. നിങ്ങളുടെ അക്കൗണ്ടിൽ ശരിയായി സൈൻ ഇൻ ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കൂ.</string>
+    <string name="sync_error_conflict">ഈ രേഖ മറ്റെവിടെയോ മാറ്റിയിട്ടുണ്ട്. ദയവായി പുതുക്കി വീണ്ടും ശ്രമിക്കൂ.</string>
+</resources>

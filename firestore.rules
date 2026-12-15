@@ -1,0 +1,724 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Core Security Primitives ----
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] == null || isValidTimestamp(data[field]);
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalId(data, field) {
+      return !(field in data) || data[field] == null || isValidId(data[field]);
+    }
+
+    function isIsoDate(val) {
+      return val is string && val.size() == 10 && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isOptionalIsoDate(data, field) {
+      return !(field in data) || data[field] == null || isIsoDate(data[field]);
+    }
+
+    function isValidOrderStatus(s) {
+      return s in ['RECEIVED', 'CUTTING', 'STITCHING', 'TRIAL_OR_ALTERATION', 'READY', 'DELIVERED', 'CANCELLED'];
+    }
+
+    function isValidPaymentType(t) {
+      return t in ['RECEIPT', 'REFUND', 'REVERSAL'];
+    }
+
+    function isValidPaymentMethod(m) {
+      return m in ['CASH', 'UPI', 'BANK', 'OTHER'];
+    }
+
+    function isValidExpenseCategory(c) {
+      return c in ['THREAD', 'NEEDLES', 'ELECTRICITY', 'MAINTENANCE', 'MATERIALS', 'OTHER'];
+    }
+
+    function isValidDesignKind(k) {
+      return k in ['CLOTH', 'REFERENCE', 'COMPLETED'];
+    }
+
+    function isValidUploadState(s) {
+      return s in ['LOCAL_ONLY', 'PENDING_UPLOAD', 'UPLOADED', 'FAILED'];
+    }
+
+    function isValidReminderKind(k) {
+      return k in ['DAY_BEFORE', 'DUE_DAY'];
+    }
+
+    // ---- Entity Validation Helpers (Anti-Update-Gap) ----
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['schemaVersion', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'displayName', 'email', 'businessName', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        isOptionalString(data, 'displayName', 120) &&
+        isOptionalString(data, 'email', 200) &&
+        isOptionalString(data, 'businessName', 120) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBusinessSettings(data) {
+      return data.keys().hasAll([
+          'schemaVersion', 'language', 'currency', 'defaultUnit', 'timezone',
+          'workingDaysCsv', 'dailyCapacityMinutes', 'remindersEnabled',
+          'reminderDayBeforeHour', 'reminderDueDayHour', 'oldMeasurementWarningDays',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'schemaVersion', 'language', 'currency', 'defaultUnit', 'timezone',
+          'tailorName', 'themeMode', 'workingDaysCsv', 'dailyCapacityMinutes',
+          'remindersEnabled', 'reminderDayBeforeHour', 'reminderDueDayHour',
+          'oldMeasurementWarningDays', 'onboardingCompleted', 'createdAt', 'updatedAt'
+        ]) &&
+        data.schemaVersion == 1 &&
+        data.language in ['ml', 'en'] &&
+        data.currency == 'INR' &&
+        data.defaultUnit in ['IN', 'CM'] &&
+        data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 80 &&
+        isOptionalString(data, 'tailorName', 120) &&
+        (!('themeMode' in data) || data.themeMode == null || data.themeMode in ['SYSTEM', 'LIGHT', 'DARK']) &&
+        data.workingDaysCsv is string && data.workingDaysCsv.size() >= 1 && data.workingDaysCsv.size() <= 30 &&
+        data.dailyCapacityMinutes is int && data.dailyCapacityMinutes >= 30 && data.dailyCapacityMinutes <= 960 &&
+        data.remindersEnabled is bool &&
+        data.reminderDayBeforeHour is int && data.reminderDayBeforeHour >= 0 && data.reminderDayBeforeHour <= 23 &&
+        data.reminderDueDayHour is int && data.reminderDueDayHour >= 0 && data.reminderDueDayHour <= 23 &&
+        data.oldMeasurementWarningDays is int && data.oldMeasurementWarningDays >= 7 && data.oldMeasurementWarningDays <= 3650 &&
+        (!('onboardingCompleted' in data) || data.onboardingCompleted is bool) &&
+        isOptionalTimestamp(data, 'createdAt') &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasAll(['schemaVersion', 'name', 'searchName', 'normalizedPhone', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'name', 'searchName', 'phone', 'normalizedPhone', 'address', 'notes', 'archivedAt', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.searchName is string && data.searchName.size() >= 1 && data.searchName.size() <= 120 &&
+        isOptionalString(data, 'phone', 32) &&
+        data.normalizedPhone is string && data.normalizedPhone.size() <= 24 &&
+        isOptionalString(data, 'address', 300) &&
+        isOptionalString(data, 'notes', 500) &&
+        isOptionalTimestamp(data, 'archivedAt') &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWearer(data) {
+      return data.keys().hasAll(['schemaVersion', 'customerId', 'name', 'relationship', 'selfWearer', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'customerId', 'name', 'relationship', 'notes', 'selfWearer', 'archivedAt', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.customerId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.relationship is string && data.relationship.size() <= 60 &&
+        isOptionalString(data, 'notes', 500) &&
+        data.selfWearer is bool &&
+        isOptionalTimestamp(data, 'archivedAt') &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGarmentType(data) {
+      return data.keys().hasAll(['schemaVersion', 'code', 'nameEn', 'nameMl', 'defaultRatePaise', 'estimatedMinutes', 'sortOrder', 'systemType', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'code', 'nameEn', 'nameMl', 'defaultRatePaise', 'estimatedMinutes', 'sortOrder', 'systemType', 'archivedAt', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        data.code is string && data.code.size() >= 1 && data.code.size() <= 40 &&
+        data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 80 &&
+        data.nameMl is string && data.nameMl.size() >= 1 && data.nameMl.size() <= 80 &&
+        data.defaultRatePaise is int && data.defaultRatePaise >= 0 && data.defaultRatePaise <= 100000000 &&
+        data.estimatedMinutes is int && data.estimatedMinutes >= 5 && data.estimatedMinutes <= 1440 &&
+        data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 500 &&
+        data.systemType is bool &&
+        isOptionalTimestamp(data, 'archivedAt') &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMeasurementTemplate(data) {
+      return data.keys().hasAll(['schemaVersion', 'garmentTypeId', 'version', 'fields', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'garmentTypeId', 'version', 'fields', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.garmentTypeId) &&
+        data.version is int && data.version >= 1 && data.version <= 100000 &&
+        data.fields is list && data.fields.size() <= 40 &&
+        (data.fields.size() == 0 || data.fields[0] is map) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMeasurementSet(data) {
+      return data.keys().hasAll(['schemaVersion', 'wearerId', 'customerId', 'garmentTypeId', 'templateVersion', 'revisionNumber', 'measuredDate', 'measuredAtMillis', 'values', 'createdAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'wearerId', 'customerId', 'garmentTypeId', 'templateVersion', 'revisionNumber', 'previousVersionId', 'measuredDate', 'measuredAtMillis', 'notes', 'values', 'createdAt']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.wearerId) &&
+        isValidId(data.customerId) &&
+        isValidId(data.garmentTypeId) &&
+        data.templateVersion is int && data.templateVersion >= 1 && data.templateVersion <= 100000 &&
+        data.revisionNumber is int && data.revisionNumber >= 1 && data.revisionNumber <= 100000 &&
+        isOptionalId(data, 'previousVersionId') &&
+        isIsoDate(data.measuredDate) &&
+        data.measuredAtMillis is int && data.measuredAtMillis > 0 &&
+        isOptionalString(data, 'notes', 500) &&
+        data.values is list && data.values.size() <= 40 &&
+        (data.values.size() == 0 || data.values[0] is map) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['schemaVersion', 'orderNumber', 'customerId', 'receivedDate', 'draft', 'version', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'orderNumber', 'customerId', 'receivedDate', 'draft', 'notes', 'archivedAt', 'version', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 40 &&
+        isValidId(data.customerId) &&
+        isIsoDate(data.receivedDate) &&
+        data.draft is bool &&
+        isOptionalString(data, 'notes', 1000) &&
+        isOptionalTimestamp(data, 'archivedAt') &&
+        data.version is int && data.version >= 1 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOrderItem(data) {
+      return data.keys().hasAll([
+          'schemaVersion', 'orderId', 'customerId', 'wearerId', 'garmentTypeId',
+          'garmentLabelSnapshot', 'quantity', 'unitRatePaise', 'extrasPaise', 'discountPaise',
+          'dueDate', 'status', 'partiallyMeasured', 'version', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'schemaVersion', 'orderId', 'customerId', 'wearerId', 'garmentTypeId',
+          'garmentLabelSnapshot', 'measurementSetId', 'quantity', 'unitRatePaise',
+          'extrasPaise', 'discountPaise', 'dueDate', 'trialDate', 'status',
+          'instructions', 'cancellationSettlementPaise', 'partiallyMeasured',
+          'version', 'createdAt', 'updatedAt'
+        ]) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.orderId) &&
+        isValidId(data.customerId) &&
+        isValidId(data.wearerId) &&
+        isValidId(data.garmentTypeId) &&
+        data.garmentLabelSnapshot is string && data.garmentLabelSnapshot.size() >= 1 && data.garmentLabelSnapshot.size() <= 120 &&
+        isOptionalId(data, 'measurementSetId') &&
+        data.quantity is int && data.quantity >= 1 && data.quantity <= 500 &&
+        data.unitRatePaise is int && data.unitRatePaise >= 0 && data.unitRatePaise <= 100000000 &&
+        data.extrasPaise is int && data.extrasPaise >= 0 && data.extrasPaise <= 100000000 &&
+        data.discountPaise is int && data.discountPaise >= 0 &&
+        data.discountPaise <= (data.quantity * data.unitRatePaise + data.extrasPaise) &&
+        isIsoDate(data.dueDate) &&
+        isOptionalIsoDate(data, 'trialDate') &&
+        isValidOrderStatus(data.status) &&
+        isOptionalString(data, 'instructions', 1000) &&
+        (!('cancellationSettlementPaise' in data) || data.cancellationSettlementPaise == null || (data.cancellationSettlementPaise is int && data.cancellationSettlementPaise >= 0 && data.cancellationSettlementPaise <= 100000000)) &&
+        data.partiallyMeasured is bool &&
+        data.version is int && data.version >= 1 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStatusHistory(data) {
+      return data.keys().hasAll(['schemaVersion', 'orderId', 'orderItemId', 'newStatus', 'changedAt', 'changedAtMillis']) &&
+        data.keys().hasOnly(['schemaVersion', 'orderId', 'orderItemId', 'previousStatus', 'newStatus', 'changedAt', 'changedAtMillis', 'reason']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.orderId) &&
+        isValidId(data.orderItemId) &&
+        (!('previousStatus' in data) || data.previousStatus == null || isValidOrderStatus(data.previousStatus)) &&
+        isValidOrderStatus(data.newStatus) &&
+        isValidTimestamp(data.changedAt) &&
+        data.changedAtMillis is int && data.changedAtMillis > 0 &&
+        isOptionalString(data, 'reason', 300);
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll(['schemaVersion', 'orderId', 'customerId', 'amountPaise', 'type', 'method', 'paidDate', 'paidAtMillis', 'operationId', 'createdAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'orderId', 'customerId', 'amountPaise', 'type', 'method', 'paidDate', 'paidAtMillis', 'notes', 'reversalOfId', 'operationId', 'createdAt']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.orderId) &&
+        isValidId(data.customerId) &&
+        data.amountPaise is int && data.amountPaise > 0 && data.amountPaise <= 100000000 &&
+        isValidPaymentType(data.type) &&
+        isValidPaymentMethod(data.method) &&
+        isIsoDate(data.paidDate) &&
+        data.paidAtMillis is int && data.paidAtMillis > 0 &&
+        isOptionalString(data, 'notes', 500) &&
+        isOptionalId(data, 'reversalOfId') &&
+        isValidId(data.operationId) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidExpense(data) {
+      return data.keys().hasAll(['schemaVersion', 'category', 'amountPaise', 'expenseDate', 'version', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'category', 'amountPaise', 'expenseDate', 'notes', 'archivedAt', 'version', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        isValidExpenseCategory(data.category) &&
+        data.amountPaise is int && data.amountPaise > 0 && data.amountPaise <= 100000000 &&
+        isIsoDate(data.expenseDate) &&
+        isOptionalString(data, 'notes', 500) &&
+        isOptionalTimestamp(data, 'archivedAt') &&
+        data.version is int && data.version >= 1 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDesignImage(data) {
+      return data.keys().hasAll(['schemaVersion', 'orderId', 'orderItemId', 'kind', 'contentType', 'sizeBytes', 'uploadState', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'orderId', 'orderItemId', 'kind', 'caption', 'storagePath', 'localFileName', 'contentType', 'sizeBytes', 'uploadState', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.orderId) &&
+        isValidId(data.orderItemId) &&
+        isValidDesignKind(data.kind) &&
+        isOptionalString(data, 'caption', 300) &&
+        isOptionalString(data, 'storagePath', 300) &&
+        isOptionalString(data, 'localFileName', 160) &&
+        data.contentType is string && data.contentType.size() >= 1 && data.contentType.size() <= 60 &&
+        data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 10485760 &&
+        isValidUploadState(data.uploadState) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidReminder(data) {
+      return data.keys().hasAll(['schemaVersion', 'orderId', 'orderItemId', 'kind', 'dueDate', 'enabled', 'localTime', 'timezone', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'orderId', 'orderItemId', 'kind', 'dueDate', 'enabled', 'localTime', 'timezone', 'createdAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.orderId) &&
+        isValidId(data.orderItemId) &&
+        isValidReminderKind(data.kind) &&
+        isIsoDate(data.dueDate) &&
+        data.enabled is bool &&
+        data.localTime is string && data.localTime.size() >= 4 && data.localTime.size() <= 8 &&
+        data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 80 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWorkLog(data) {
+      return data.keys().hasAll(['schemaVersion', 'orderId', 'orderItemId', 'durationMinutes', 'loggedDate', 'loggedAtMillis', 'createdAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'orderId', 'orderItemId', 'durationMinutes', 'loggedDate', 'loggedAtMillis', 'notes', 'createdAt']) &&
+        data.schemaVersion == 1 &&
+        isValidId(data.orderId) &&
+        isValidId(data.orderItemId) &&
+        data.durationMinutes is int && data.durationMinutes >= 1 && data.durationMinutes <= 1440 &&
+        isIsoDate(data.loggedDate) &&
+        data.loggedAtMillis is int && data.loggedAtMillis > 0 &&
+        isOptionalString(data, 'notes', 500) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidImportJob(data) {
+      return data.keys().hasAll(['schemaVersion', 'manifestHash', 'state', 'processedCount', 'totalCount', 'startedAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schemaVersion', 'manifestHash', 'state', 'processedCount', 'totalCount', 'errorSummary', 'startedAt', 'completedAt', 'updatedAt']) &&
+        data.schemaVersion == 1 &&
+        data.manifestHash is string && data.manifestHash.size() >= 16 && data.manifestHash.size() <= 128 &&
+        data.state in ['RUNNING', 'COMPLETED', 'PARTIAL', 'FAILED'] &&
+        data.processedCount is int && data.processedCount >= 0 &&
+        data.totalCount is int && data.totalCount >= 0 &&
+        isOptionalString(data, 'errorSummary', 500) &&
+        isValidTimestamp(data.startedAt) &&
+        isOptionalTimestamp(data, 'completedAt') &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    // ---- Owner-Scoped Tenancy Boundary: /users/{uid} ----
+
+    match /users/{uid} {
+      allow get: if isOwner(uid) && isValidId(uid);
+      allow list: if false;
+
+      allow create: if isOwner(uid) &&
+        isValidId(uid) &&
+        isValidUserProfile(incoming());
+
+      allow update: if isOwner(uid) &&
+        isValidId(uid) &&
+        isValidUserProfile(incoming()) &&
+        incoming().schemaVersion == existing().schemaVersion &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'businessName', 'updatedAt']);
+
+      allow delete: if false;
+
+      // 1. Business Settings (single document: settings/business)
+      match /settings/{settingId} {
+        allow get: if isOwner(uid) && settingId == 'business';
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          settingId == 'business' &&
+          isValidBusinessSettings(incoming());
+
+        allow update: if isOwner(uid) &&
+          settingId == 'business' &&
+          isValidBusinessSettings(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'language', 'defaultUnit', 'timezone', 'tailorName', 'themeMode',
+            'workingDaysCsv', 'dailyCapacityMinutes', 'remindersEnabled',
+            'reminderDayBeforeHour', 'reminderDueDayHour',
+            'oldMeasurementWarningDays', 'onboardingCompleted', 'updatedAt'
+          ]);
+
+        allow delete: if false;
+      }
+
+      // 2. Customers (soft-archive only; hard delete denied)
+      match /customers/{customerId} {
+        allow get: if isOwner(uid) && isValidId(customerId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(customerId) &&
+          isValidCustomer(incoming());
+
+        allow update: if isOwner(uid) &&
+          isValidId(customerId) &&
+          isValidCustomer(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            // Action: Edit customer profile
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'searchName', 'phone', 'normalizedPhone', 'address', 'notes', 'updatedAt']) ||
+            // Action: Archive or unarchive customer
+            incoming().diff(existing()).affectedKeys().hasOnly(['archivedAt', 'updatedAt'])
+          );
+
+        allow delete: if false;
+      }
+
+      // 3. Wearers (must reference an existing customer of the same owner; soft-archive only)
+      match /wearers/{wearerId} {
+        allow get: if isOwner(uid) && isValidId(wearerId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(wearerId) &&
+          isValidWearer(incoming()) &&
+          existsAfter(/databases/$(database)/documents/users/$(uid)/customers/$(incoming().customerId));
+
+        allow update: if isOwner(uid) &&
+          isValidId(wearerId) &&
+          isValidWearer(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().customerId == existing().customerId &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            // Action: Edit wearer details
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'relationship', 'notes', 'selfWearer', 'updatedAt']) ||
+            // Action: Archive or unarchive wearer
+            incoming().diff(existing()).affectedKeys().hasOnly(['archivedAt', 'updatedAt'])
+          );
+
+        allow delete: if false;
+      }
+
+      // 4. Garment Types (soft-archive only)
+      match /garmentTypes/{garmentTypeId} {
+        allow get: if isOwner(uid) && isValidId(garmentTypeId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(garmentTypeId) &&
+          isValidGarmentType(incoming());
+
+        allow update: if isOwner(uid) &&
+          isValidId(garmentTypeId) &&
+          isValidGarmentType(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'code', 'nameEn', 'nameMl', 'defaultRatePaise', 'estimatedMinutes',
+            'sortOrder', 'archivedAt', 'updatedAt'
+          ]);
+
+        allow delete: if false;
+      }
+
+      // 5. Measurement Templates (bounded field array per garment type)
+      match /measurementTemplates/{templateId} {
+        allow get: if isOwner(uid) && isValidId(templateId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(templateId) &&
+          isValidMeasurementTemplate(incoming()) &&
+          existsAfter(/databases/$(database)/documents/users/$(uid)/garmentTypes/$(incoming().garmentTypeId));
+
+        allow update: if isOwner(uid) &&
+          isValidId(templateId) &&
+          isValidMeasurementTemplate(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().garmentTypeId == existing().garmentTypeId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().version >= existing().version &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['version', 'fields', 'updatedAt']);
+
+        allow delete: if false;
+      }
+
+      // 6. Measurement Sets (IMMUTABLE versioned snapshots: create-only)
+      match /measurementSets/{measurementSetId} {
+        allow get: if isOwner(uid) && isValidId(measurementSetId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(measurementSetId) &&
+          isValidMeasurementSet(incoming()) &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/wearers/$(incoming().wearerId)).data.customerId == incoming().customerId &&
+          existsAfter(/databases/$(database)/documents/users/$(uid)/garmentTypes/$(incoming().garmentTypeId)) &&
+          (!('previousVersionId' in incoming()) || incoming().previousVersionId == null ||
+            existsAfter(/databases/$(database)/documents/users/$(uid)/measurementSets/$(incoming().previousVersionId)));
+
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // 7. Orders (version-checked updates; hard delete denied)
+      match /orders/{orderId} {
+        allow get: if isOwner(uid) && isValidId(orderId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(orderId) &&
+          isValidOrder(incoming()) &&
+          incoming().version == 1 &&
+          existsAfter(/databases/$(database)/documents/users/$(uid)/customers/$(incoming().customerId));
+
+        allow update: if isOwner(uid) &&
+          isValidId(orderId) &&
+          isValidOrder(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().customerId == existing().customerId &&
+          incoming().orderNumber == existing().orderNumber &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().version == existing().version + 1 &&
+          (
+            // Action: Confirm draft order
+            (existing().draft == true && incoming().draft == false &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['draft', 'version', 'updatedAt'])) ||
+            // Action: Update notes or touch timestamp
+            incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'version', 'updatedAt']) ||
+            // Action: Archive order
+            incoming().diff(existing()).affectedKeys().hasOnly(['archivedAt', 'version', 'updatedAt'])
+          );
+
+        allow delete: if false;
+      }
+
+      // 8. Order Items (strict relational checks + version-checked action updates)
+      match /orderItems/{itemId} {
+        allow get: if isOwner(uid) && isValidId(itemId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(itemId) &&
+          isValidOrderItem(incoming()) &&
+          incoming().version == 1 &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/orders/$(incoming().orderId)).data.customerId == incoming().customerId &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/wearers/$(incoming().wearerId)).data.customerId == incoming().customerId &&
+          existsAfter(/databases/$(database)/documents/users/$(uid)/garmentTypes/$(incoming().garmentTypeId)) &&
+          (!('measurementSetId' in incoming()) || incoming().measurementSetId == null ||
+            getAfter(/databases/$(database)/documents/users/$(uid)/measurementSets/$(incoming().measurementSetId)).data.wearerId == incoming().wearerId);
+
+        allow update: if isOwner(uid) &&
+          isValidId(itemId) &&
+          isValidOrderItem(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().orderId == existing().orderId &&
+          incoming().customerId == existing().customerId &&
+          incoming().wearerId == existing().wearerId &&
+          incoming().garmentTypeId == existing().garmentTypeId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().version == existing().version + 1 &&
+          (
+            // Action 1: Update status / cancellation settlement
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'cancellationSettlementPaise', 'version', 'updatedAt']) ||
+            // Action 2: Reschedule due date / trial date (only if not cancelled)
+            (existing().status != 'CANCELLED' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['dueDate', 'trialDate', 'version', 'updatedAt'])) ||
+            // Action 3: Edit item pricing/instructions/measurement (only if not delivered or cancelled)
+            (existing().status != 'DELIVERED' && existing().status != 'CANCELLED' &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'quantity', 'unitRatePaise', 'extrasPaise', 'discountPaise',
+                'instructions', 'measurementSetId', 'partiallyMeasured', 'version', 'updatedAt'
+              ]))
+          );
+
+        allow delete: if false;
+      }
+
+      // 9. Status History (APPEND-ONLY audit log)
+      match /statusHistory/{eventId} {
+        allow get: if isOwner(uid) && isValidId(eventId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(eventId) &&
+          isValidStatusHistory(incoming()) &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/orderItems/$(incoming().orderItemId)).data.orderId == incoming().orderId;
+
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // 10. Payments (APPEND-ONLY immutable ledger; corrections use REFUND/REVERSAL)
+      match /payments/{paymentId} {
+        allow get: if isOwner(uid) && isValidId(paymentId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(paymentId) &&
+          isValidPayment(incoming()) &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/orders/$(incoming().orderId)).data.customerId == incoming().customerId &&
+          (incoming().type != 'REVERSAL' || (
+            'reversalOfId' in incoming() &&
+            incoming().reversalOfId != null &&
+            isValidId(incoming().reversalOfId) &&
+            existsAfter(/databases/$(database)/documents/users/$(uid)/payments/$(incoming().reversalOfId))
+          ));
+
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // 11. Expenses (version-checked updates; soft-archive only)
+      match /expenses/{expenseId} {
+        allow get: if isOwner(uid) && isValidId(expenseId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(expenseId) &&
+          isValidExpense(incoming()) &&
+          incoming().version == 1;
+
+        allow update: if isOwner(uid) &&
+          isValidId(expenseId) &&
+          isValidExpense(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().version == existing().version + 1 &&
+          (
+            // Action: Edit expense entry
+            incoming().diff(existing()).affectedKeys().hasOnly(['category', 'amountPaise', 'expenseDate', 'notes', 'version', 'updatedAt']) ||
+            // Action: Soft-archive expense
+            incoming().diff(existing()).affectedKeys().hasOnly(['archivedAt', 'version', 'updatedAt'])
+          );
+
+        allow delete: if false;
+      }
+
+      // 12. Design Images (metadata only; actual photos local-only unless Storage enabled)
+      match /designImages/{imageId} {
+        allow get: if isOwner(uid) && isValidId(imageId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(imageId) &&
+          isValidDesignImage(incoming()) &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/orderItems/$(incoming().orderItemId)).data.orderId == incoming().orderId;
+
+        allow update: if isOwner(uid) &&
+          isValidId(imageId) &&
+          isValidDesignImage(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().orderId == existing().orderId &&
+          incoming().orderItemId == existing().orderItemId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['kind', 'caption', 'storagePath', 'uploadState', 'sizeBytes', 'updatedAt']);
+
+        allow delete: if isOwner(uid) && isValidId(imageId);
+      }
+
+      // 13. Reminders (synced reminder schedule preferences per item)
+      match /reminders/{reminderId} {
+        allow get: if isOwner(uid) && isValidId(reminderId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(reminderId) &&
+          isValidReminder(incoming()) &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/orderItems/$(incoming().orderItemId)).data.orderId == incoming().orderId;
+
+        allow update: if isOwner(uid) &&
+          isValidId(reminderId) &&
+          isValidReminder(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().orderId == existing().orderId &&
+          incoming().orderItemId == existing().orderItemId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['kind', 'dueDate', 'enabled', 'localTime', 'timezone', 'updatedAt']);
+
+        allow delete: if isOwner(uid) && isValidId(reminderId);
+      }
+
+      // 14. Work Logs (append-only stitching duration logs)
+      match /workLogs/{logId} {
+        allow get: if isOwner(uid) && isValidId(logId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(logId) &&
+          isValidWorkLog(incoming()) &&
+          getAfter(/databases/$(database)/documents/users/$(uid)/orderItems/$(incoming().orderItemId)).data.orderId == incoming().orderId;
+
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // 15. Import Jobs (non-destructive restore/migration audit & resume)
+      match /importJobs/{jobId} {
+        allow get: if isOwner(uid) && isValidId(jobId);
+        allow list: if isOwner(uid);
+
+        allow create: if isOwner(uid) &&
+          isValidId(jobId) &&
+          isValidImportJob(incoming());
+
+        allow update: if isOwner(uid) &&
+          isValidId(jobId) &&
+          isValidImportJob(incoming()) &&
+          incoming().schemaVersion == existing().schemaVersion &&
+          incoming().manifestHash == existing().manifestHash &&
+          incoming().startedAt == existing().startedAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['state', 'processedCount', 'totalCount', 'errorSummary', 'completedAt', 'updatedAt']);
+
+        allow delete: if false;
+      }
+    }
+  }
+}
